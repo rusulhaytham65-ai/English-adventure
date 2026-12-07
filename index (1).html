@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة الإنجليزي</title>
+<meta name="description" content="لعبة لتعلم اللغة الإنجليزية من الصفر للعرب، بأسلوب رحلة على درب جبلي نحو 5000 كلمة. فيها دروس قصيرة وألعاب كلمات ومسلسل صوتي وأغانٍ وتمارين نطق وكتابة ومحادثة مع معلم ذكي وتحديات يومية، ولوحة متسابقين أسبوعية يرى فيها كل مشترك ترتيبه وتطوره. تشبه تطبيقات تعلم اللغات المبنية على النقاط والسلاسل اليومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful like a board game, never childish
+   IDEA a mountain trail: every lesson is a stepping stone toward the 5000-word summit
+   PICTURE the climbing trail with the learner's marker, then the zigzag lesson path itself
+   COLOUR tomato field, cobalt support, sun-yellow stars; warm white ground, ink night in dark
+   TYPE Baloo Bhaijaan 2 for Arabic and English alike
+   LAYOUT orange hero band with stats + summit; tabs; content column up to 1040px; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF3,#15161D);--card:light-dark(#FFFFFF,#20222C);--ink:light-dark(#1D1B26,#F4F1EA);--mute:light-dark(#6B6675,#A9A5B4);--line:light-dark(#ECE4D4,#30333F);--o:#FF5A36;--od:light-dark(#E0431F,#FF7A5C);--b:light-dark(#2850E0,#8AA6FF);--bs:light-dark(#E7ECFF,#232B4A);--y:#FFC531;--g:light-dark(#178A4E,#4BD08D);--gs:light-dark(#E3F6EA,#173525);--r:light-dark(#D33131,#FF7C7C);--rs:light-dark(#FDE7E5,#3D1F22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.en{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+.btn{border:0;border-radius:16px;padding:12px 22px;min-height:48px;font-weight:700;font-size:17px;background:var(--bs);color:var(--b)}
+.btn.main{background:var(--o);color:#fff;box-shadow:0 4px 0 var(--od)}
+.btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--od)}
+.btn.ghost{background:transparent;color:var(--mute);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.lbl{color:var(--mute);font-weight:600;margin:0 0 8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 6px}
+h3{font-size:21px;margin:0 0 6px}
+.mic,.needmic{display:none!important}
+body.has-mic .mic{display:inline-flex!important}
+body.has-mic .needmic{display:block!important}
+.needai{display:none!important}
+body.has-ai .needai{display:block!important}
+body.has-ai .noai{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--o);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:22px;padding-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.hero p{margin:0 0 14px;font-size:17px;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.16);border-radius:14px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.stat svg{width:22px;height:22px}
+.meter{margin-top:14px}
+.meter .bar{height:14px;border-radius:9px;background:rgba(0,0,0,.2);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--y);border-radius:9px;width:0}
+.meter small{display:flex;justify-content:space-between;font-size:15px;margin-top:4px}
+.summit{width:100%;height:auto;display:block;max-height:230px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.summit{max-height:130px}}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;color:var(--mute);font-size:16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>مغامرة الإنجليزي</h1>
+      <p>من أول حرف إلى 5000 كلمة. العب، اسمع، تكلّم واكتب كل يوم قليلاً.</p>
+      <div class="stats">
+        <span class="stat" title="أيام متتالية"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#FFC531"/></svg><span id="stStreak">0</span> يوم</span>
+        <span class="stat" title="النقاط"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#FFC531"/></svg><span id="stXp">0</span> نقطة</span>
+        <span class="stat" title="عدد المشتركين" id="stUsersW" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#FFC531"/><circle cx="17" cy="9" r="2.6" fill="#fff"/><path d="M2.5 20c.6-4 3.3-6 6.5-6s5.9 2 6.5 6zM15 14.5c3 0 5.5 1.6 6.3 5.5h-4.6" fill="#FFC531"/></svg><span id="stUsers">0</span> متعلم</span>
+        <span class="stat" title="مراجعات مستحقة"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4" fill="none" stroke="#fff" stroke-width="2"/></svg><span id="stDue">0</span> للمراجعة</span>
+      </div>
+      <div class="meter"><div class="bar"><i id="mBar"></i></div><small><span><b id="mWords">0</b> كلمة تعلمتها</span><span>الهدف 5000</span></small></div>
+    </div>
+    <svg class="summit" id="summit" viewBox="0 -12 400 242" aria-label="درب الجبل نحو 5000 كلمة">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9C9"/><stop offset="1" stop-color="#FF8E70"/></linearGradient></defs>
+      <path d="M0 230 L120 70 L175 120 L250 20 L400 230Z" fill="url(#mg)"/>
+      <path d="M250 20 L400 230 L300 230 L232 95Z" fill="#E0431F" opacity=".35"/>
+      <path d="M120 70 L175 120 L150 130 L110 95Z" fill="#fff" opacity=".35"/>
+      <path d="M250 20 L272 52 L258 48 L246 60 L236 44Z" fill="#fff"/>
+      <path d="M0 230 L70 170 L120 200 L170 160 L240 230Z" fill="#B8341A" opacity=".55"/>
+      <path id="trail" d="M30 222 C90 214 140 200 120 182 S170 150 200 140 S150 105 205 92 S250 70 250 24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <line x1="250" y1="24" x2="250" y2="-2" stroke="#1D1B26" stroke-width="3"/>
+      <path d="M250 -2 L282 6 L250 14Z" fill="#FFC531"/>
+      <text x="205" y="14" fill="#fff" font-size="15" font-weight="800" font-family="Baloo Bhaijaan 2, sans-serif">5000</text>
+      <g id="me"><circle r="11" fill="#2850E0" stroke="#fff" stroke-width="3"/><circle r="3.5" fill="#FFC531"/></g>
+    </svg>
+  </div>
+</header>
+<nav class="tabs" aria-label="الأقسام"><div class="wrap" role="tablist" id="tabs">
+  <button data-tab="path">الرحلة</button><button data-tab="league">المتسابقون</button><button data-tab="review">المراجعة</button><button data-tab="games">الألعاب</button><button data-tab="series">المسلسل</button><button data-tab="songs">الأغاني</button><button data-tab="speak">تكلّم</button><button data-tab="write">اكتب</button><button data-tab="goals">التحديات</button>
+</div></nav>
+
+<style>
+main{padding:22px 0 80px}
+section[hidden]{display:none}
+.stages{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.stg{flex:none;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 14px;text-align:start;min-width:150px}
+.stg b{display:block;font-size:17px}.stg small{color:var(--mute);font-size:14px}
+.stg[aria-pressed=true]{border-color:var(--o);background:color-mix(in srgb,var(--o) 10%,var(--card))}
+.stg .pb{height:6px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}.stg .pb i{display:block;height:100%;background:var(--o)}
+.stagehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin:6px 0 10px}
+.stagehead p{margin:0;color:var(--mute)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.unit{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 16px 18px;position:relative;overflow:hidden}
+.uh{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.uh b{font-size:20px;display:block;line-height:1.2}.uh span{color:var(--mute);font-size:15px}
+.tipb{border:0;background:var(--bs);color:var(--b);border-radius:10px;padding:4px 10px;min-height:36px;font-weight:700;font-size:14px;flex:none}
+.tipbox{background:var(--bs);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.trail{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px;position:relative}
+.node{width:68px;height:68px;border-radius:50%;border:0;display:grid;place-items:center;font-weight:800;font-size:22px;transform:translateX(var(--x));position:relative}
+.node.open{background:var(--b);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--b) 60%,#000)}
+.node.cur{background:var(--o);color:#fff;box-shadow:0 5px 0 var(--od);animation:pulse 1.8s ease-in-out infinite}
+.node.done{background:var(--y);color:#1D1B26;box-shadow:0 5px 0 #D99A00}
+.node.lock{background:var(--line);color:var(--mute)}
+.node svg{width:26px;height:26px}
+.node .st{display:flex;gap:1px}.node .st svg{width:15px;height:15px}
+.node .go{position:absolute;top:-30px;background:var(--ink);color:var(--bg);font-size:13px;padding:1px 9px;border-radius:8px;white-space:nowrap}
+@keyframes pulse{50%{box-shadow:0 5px 0 var(--od),0 0 0 10px color-mix(in srgb,var(--o) 25%,transparent)}}
+.aigen{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--b);background:var(--bs);color:var(--b)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.inp{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;font-size:17px;min-height:48px;flex:1 1 220px}
+textarea.inp{width:100%;min-height:140px;resize:vertical;direction:ltr;text-align:left}
+.note{font-size:15px;color:var(--mute)}
+</style>
+<main class="wrap">
+<section id="t-path">
+  <div id="joinBan"></div>
+  <div class="stages" id="stages"></div>
+  <div class="stagehead"><div><h2 id="sgName"></h2><p id="sgSub"></p></div><button class="btn main" id="contBtn">تابع الدرس التالي</button></div>
+  <div class="units" id="units"></div>
+  <div class="card aigen" id="aiGen" hidden>
+    <h3>مصنع الكلمات الذكي</h3>
+    <p class="note">اختر موضوعاً يهمك، والمعلم الذكي يصنع لك درساً من 15 كلمة جديدة لا تعرفها بعد، فتكمل الطريق حتى 5000 كلمة.</p>
+    <div class="needai">
+      <div class="chips" id="aiTopics"></div>
+      <div class="row"><input class="inp" id="aiTopic" placeholder="أو اكتب موضوعاً: مثلاً الطبخ، كرة القدم، السفر..."><select class="inp" id="aiLvl" style="flex:0 1 160px"><option value="A2">مبتدئ متقدم</option><option value="B1" selected>متوسط</option><option value="B2">فوق المتوسط</option><option value="C1">متقدم</option></select><button class="btn main" id="aiGo">اصنع الدرس</button></div>
+      <p class="note" id="aiMsg"></p>
+    </div>
+    <p class="noai note">دروس الاحتراف تُضاف قريباً. حتى ذلك الحين أكمل المراحل الأربع الجاهزة وراجع كلماتك يومياً.</p>
+  </div>
+</section>
+
+<style>
+.ban{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--bs);border-radius:20px;padding:12px 16px;margin-bottom:14px}
+.ban b{font-size:18px}
+.av2{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;flex:none}
+.me{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.me h3{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px}
+.kpi{background:var(--bg);border-radius:14px;padding:8px 10px}
+.kpi b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.kpi small{color:var(--mute);font-size:13px}
+.gap{margin:12px 0 0;font-weight:600;color:var(--b)}
+.colors{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.colors button{width:40px;height:40px;border-radius:50%;border:3px solid transparent}
+.colors button[aria-pressed=true]{border-color:var(--ink)}
+.hist{display:flex;gap:4px;align-items:end;height:150px;margin-top:10px;padding-bottom:22px;position:relative}
+.hist div{flex:1;background:var(--o);border-radius:5px 5px 0 0;min-height:3px;position:relative}
+.hist div.z{background:var(--line)}
+.hist div span{position:absolute;bottom:-21px;inset-inline:0;text-align:center;font-size:12px;color:var(--mute)}
+.hist div em{position:absolute;top:-19px;inset-inline:-6px;text-align:center;font-size:12px;font-style:normal;font-weight:700}
+.lhead{margin-top:24px}
+.lb{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.lb li{background:var(--card);border:2px solid var(--line);border-radius:18px}
+.lb .r{display:grid;grid-template-columns:2.4em 44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;width:100%;border:0;background:transparent;text-align:start}
+.lb .n{font-weight:800;font-size:20px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.lb li.p1 .n{color:#D99A00}.lb li.p2 .n{color:#8C8C9A}.lb li.p3 .n{color:#B3672B}
+.lb li.p1{border-color:var(--y)}
+.lb li.mine{border-color:var(--o);background:color-mix(in srgb,var(--o) 8%,var(--card))}
+.lb .nm{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .sub{font-size:13px;color:var(--mute)}
+.lb .x{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb .det{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.lb .av{width:44px;height:44px}
+.del{border:0;background:var(--rs);color:var(--r);border-radius:10px;padding:4px 12px;min-height:36px;font-weight:700}
+</style>
+<section id="t-league" hidden>
+  <div class="two">
+    <div class="card" id="meCard"><p class="note">جاري تحميل المنافسة...</p></div>
+    <div class="card"><h3>تطوري في آخر 14 يوماً</h3><p class="note" id="histNote"></p><div class="hist" id="hist"></div></div>
+  </div>
+  <div class="row lhead"><h2 style="flex:1 0 auto;margin:0">المتسابقون</h2><div class="chips" id="lMode" style="margin:0"><button class="chip" data-m="wk" aria-pressed="true">هذا الأسبوع</button><button class="chip" data-m="td">اليوم</button><button class="chip" data-m="all">كل الأوقات</button></div></div>
+  <p class="note" id="lCount"></p>
+  <ol class="lb" id="lb"></ol>
+</section>
+
+<style>
+.revtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+@media(max-width:700px){.revtop{grid-template-columns:minmax(0,1fr)}}
+.big-n{font-size:clamp(44px,7vw,64px);font-weight:800;line-height:1;color:var(--o)}
+.boxes{display:flex;gap:6px;align-items:end;height:90px;margin-top:10px}
+.boxes div{flex:1;background:var(--b);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.boxes span{position:absolute;bottom:-22px;inset-inline:0;text-align:center;font-size:13px;color:var(--mute)}
+.dict{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.dict li{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 10px}
+.dict li .en{font-weight:700}.dict li .a{color:var(--mute);font-size:15px;flex:1;text-align:start}
+.dots{display:flex;gap:2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--g)}
+.spk{border:0;background:var(--bs);color:var(--b);width:44px;height:44px;border-radius:14px;display:inline-grid;place-items:center;flex:none}
+.spk.xl{width:96px;height:96px;border-radius:28px}.spk.xl svg{width:46px;height:46px}
+.slow{border:0;background:transparent;color:var(--b);font-weight:700;min-height:40px;padding:4px 10px}
+</style>
+<section id="t-review" hidden>
+  <div class="revtop">
+    <div class="card"><p class="lbl">كلمات حان وقت مراجعتها</p><div class="big-n" id="dueN">0</div><p class="note">المراجعة المتباعدة: كل كلمة تعود إليك قبل أن تنساها بقليل، ثم تتباعد المدة حتى تحفظها للأبد.</p><button class="btn main" id="revGo">ابدأ المراجعة</button></div>
+    <div class="card"><p class="lbl">قوة حفظك (من جديدة إلى محفوظة)</p><div class="boxes" id="boxes"></div><p class="note" style="margin-top:30px" id="mastered"></p></div>
+  </div>
+  <div class="row"><h3 style="flex:1">قاموسي</h3><input class="inp" id="dSearch" placeholder="ابحث بالعربي أو الإنجليزي" style="flex:0 1 300px"></div>
+  <ul class="dict" id="dict"></ul>
+</section>
+
+<style>
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.game{border:0;text-align:start;border-radius:24px;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.game b{font-size:24px;line-height:1.1}.game p{margin:4px 0 0;font-size:15px;opacity:.95}
+.game small{font-weight:700;background:rgba(0,0,0,.18);border-radius:8px;padding:1px 8px;align-self:start}
+.game svg{position:absolute;inset-inline-end:-10px;top:-10px;width:110px;height:110px;opacity:.25}
+</style>
+<section id="t-games" hidden>
+  <h2>صالة الألعاب</h2><p class="note">الألعاب تستعمل الكلمات التي تعلمتها. كل لعبة تمنحك نقاطاً وتثبّت الحفظ.</p>
+  <div class="ggrid" id="ggrid"></div>
+</section>
+
+<style>
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
+.ep{border:2px solid var(--line);background:var(--card);border-radius:24px;padding:0;overflow:hidden;text-align:start}
+.ep .poster{height:120px;display:flex;align-items:end;padding:12px 16px;color:#fff;font-weight:800;font-size:26px;line-height:1.1}
+.ep .meta{padding:12px 16px 16px}.ep .meta p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:0 8px;background:var(--bs);color:var(--b);margin-inline-end:6px}
+.tag.ok{background:var(--gs);color:var(--g)}
+</style>
+<section id="t-series" hidden>
+  <h2>مسلسل: علي في لندن</h2><p class="note">علي شاب من بغداد يسافر إلى لندن ليدرس. كل حلقة حوار قصير بأصوات مختلفة، اضغط أي كلمة لترى معناها، ثم أجب عن أسئلة الحلقة.</p>
+  <div class="eps" id="eps"></div>
+</section>
+
+<section id="t-songs" hidden>
+  <h2>أغاني التعلم</h2><p class="note">أغانٍ أصلية كُتبت لهذا التطبيق. استمع وتابع الكلمات المضيئة، ثم العب «املأ الفراغ» لتغني من ذاكرتك.</p>
+  <div class="eps" id="songs"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.sent{font-size:clamp(22px,3.4vw,28px);font-weight:700;line-height:1.3;margin:8px 0}
+.scorebar{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.scorebar i{display:block;height:100%;width:0;background:var(--g);transition:width .5s}
+.micb{border:0;background:var(--o);color:#fff;border-radius:999px;padding:10px 20px;min-height:52px;font-weight:700;gap:8px;align-items:center}
+.micb svg{width:24px;height:24px}
+body.listening .micb{background:var(--r);animation:pulse 1.2s infinite}
+.heard{min-height:28px;color:var(--b);font-weight:600;direction:ltr;text-align:left}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px;margin:10px 0}
+.msg{max-width:88%;border-radius:18px;padding:10px 14px}
+.msg.ai{background:var(--bs);align-self:flex-start}
+.msg.me{background:var(--o);color:#fff;align-self:flex-end;direction:ltr;text-align:left}
+.msg .e{direction:ltr;text-align:left;font-weight:600;display:flex;gap:8px;align-items:start}
+.msg .t{font-size:15px;color:var(--mute);margin-top:2px}
+.fix{background:var(--rs);border-radius:12px;padding:8px 12px;font-size:15px;margin-top:6px}
+</style>
+<section id="t-speak" hidden>
+  <div class="two">
+    <div class="card">
+      <h3>كرّر ورائي</h3>
+      <div class="chips" id="spLv"></div>
+      <div class="row"><button class="spk" id="spSay" aria-label="استمع"></button><button class="slow" id="spSlow">ببطء</button></div>
+      <div class="sent en" id="spEn"></div><div class="note" id="spAr"></div>
+      <div class="needmic"><div class="row" style="margin-top:10px"><button class="micb mic" id="spMic"></button></div><p class="heard" id="spHeard"></p><div class="scorebar"><i id="spBar"></i></div><p id="spRes" class="note"></p></div>
+      <div class="nomic-alt" id="spAlt"><p class="note">قل الجملة بصوت عالٍ ثلاث مرات مقلداً الصوت، ثم قيّم نفسك.</p><button class="btn" id="spSelf">قلتها بشكل جيد</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn main" id="spNext">الجملة التالية</button></div>
+    </div>
+    <div class="card">
+      <h3>محادثة مع المعلم الذكي</h3>
+      <div class="needai">
+        <p class="note">اختر موقفاً وتحدث بالإنجليزية. المعلم يرد بجمل بسيطة، يترجم لك، ويصحح أخطاءك بالعربي.</p>
+        <div class="chips" id="scen"></div>
+        <div class="chat" id="chat"></div>
+        <div class="row"><input class="inp en" id="chIn" placeholder="Type in English..." dir="ltr"><button class="micb mic" id="chMic" aria-label="تكلم"></button><button class="btn main" id="chSend">أرسل</button></div>
+      </div>
+      <p class="noai note">المحادثة مع المعلم الذكي قادمة قريباً. حتى ذلك الحين تدرّب مع «كرّر ورائي» ومسلسل علي في لندن.</p>
+    </div>
+  </div>
+</section>
+
+<section id="t-write" hidden>
+  <div class="two">
+    <div class="card">
+      <h3>الإملاء</h3>
+      <p class="note">استمع للجملة واكتبها كما سمعتها. تقوّي السمع والكتابة معاً.</p>
+      <div class="row"><button class="spk" id="dcSay" aria-label="استمع"></button><button class="slow" id="dcSlow">ببطء</button><span class="note" id="dcAr"></span></div>
+      <input class="inp en" id="dcIn" dir="ltr" placeholder="Write what you hear..." style="width:100%;margin-top:10px">
+      <div class="row" style="margin-top:10px"><button class="btn main" id="dcCheck">تحقق</button><button class="btn" id="dcNext">جملة أخرى</button></div>
+      <p id="dcRes"></p>
+    </div>
+    <div class="card">
+      <h3>اكتب وأنا أصحح لك</h3>
+      <p class="lbl" id="wrAr"></p><p class="en note" id="wrEn"></p>
+      <div class="row"><button class="btn ghost" id="wrNew">موضوع آخر</button></div>
+      <textarea class="inp" id="wrIn" dir="ltr" placeholder="Start writing here..." style="margin-top:10px"></textarea>
+      <div class="needai"><button class="btn main" id="wrGo">صحّح كتابتي</button><div id="wrOut"></div></div>
+      <div class="noai note"><p>راجع كتابتك بنفسك: هل بدأت كل جملة بحرف كبير؟ هل وضعت نقطة في النهاية؟ هل أضفت s للفعل بعد he وshe؟</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mis{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.mis li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.mis .scorebar{grid-column:1/-1;margin:0;height:10px}
+.mis b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.bdg{border-radius:18px;padding:12px;background:var(--card);border:2px solid var(--line);text-align:center}
+.bdg svg{width:48px;height:48px}.bdg b{display:block;font-size:16px}.bdg small{color:var(--mute);font-size:13px}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.road{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.road li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.road i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--bs);color:var(--b)}
+</style>
+<section id="t-goals" hidden>
+  <div class="two">
+    <div class="card"><h3>تحديات اليوم</h3><p class="note">أنجزها كلها لتحصل على 50 نقطة إضافية. تتجدد كل يوم.</p><ul class="mis" id="mis"></ul></div>
+    <div class="card"><h3>خطة الوصول إلى 5000 كلمة</h3><ul class="road">
+      <li><i>1</i><span><b>البداية</b>: الحروف وأول الكلمات اليومية، تحيات وأرقام وعائلة.</span></li>
+      <li><i>2</i><span><b>الأساس</b>: أفعال وصفات وأماكن، تبني بها جملك الأولى.</span></li>
+      <li><i>3</i><span><b>الانطلاق</b>: سفر وتسوق وصحة ومشاعر، كلام الحياة اليومية.</span></li>
+      <li><i>4</i><span><b>الطلاقة</b>: العمل والمجتمع والأفعال المركبة وأدوات الربط.</span></li>
+      <li><i>5</i><span><b>الاحتراف</b>: دروس يصنعها المعلم الذكي حسب اهتمامك حتى 5000 كلمة.</span></li>
+    </ul><p class="note">15 دقيقة يومياً = حوالي 10 كلمات جديدة + مراجعة. بهذه الوتيرة تصل إلى 1000 كلمة خلال 3 أشهر تقريباً، وهي تغطي أغلب الكلام اليومي.</p></div>
+  </div>
+  <h3 style="margin-top:22px">الأوسمة</h3>
+  <div class="badges" id="badges"></div>
+  <div class="row" style="margin-top:26px"><button class="btn ghost" id="rst">مسح تقدمي والبدء من جديد</button><span id="rstC" hidden><span class="note">متأكد؟ سيُحذف كل شيء.</span> <button class="btn" id="rstY" style="color:var(--r)">نعم امسح</button> <button class="btn ghost" id="rstN">إلغاء</button></span></div>
+</section>
+</main>
+
+<style>
+#ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto}
+#ov[hidden]{display:none}
+.ovh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);z-index:2}
+.ovh .bar{flex:1;height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.ovh .bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s;border-radius:9px}
+.x{border:0;background:transparent;font-size:30px;width:44px;height:44px;color:var(--mute);line-height:1}
+#ob{max-width:680px;margin:0 auto;padding:10px max(16px,4vw) 140px}
+.huge{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1.1;margin:10px 0 4px}
+.card.big{text-align:center;padding:28px 20px}
+.card.big .ar{font-size:26px;font-weight:600}
+.ex{margin-top:10px;color:var(--mute)}
+.qword{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 20px;font-size:clamp(30px,6vw,44px);font-weight:800;text-align:center}
+.qword .ar{font-size:clamp(28px,5vw,38px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border:2px solid var(--line);border-bottom-width:5px;background:var(--card);border-radius:18px;padding:14px;min-height:64px;font-size:20px;font-weight:700}
+.opt.good{border-color:var(--g);background:var(--gs);color:var(--g)}
+.opt.bad{border-color:var(--r);background:var(--rs);color:var(--r)}
+.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:60px;margin-bottom:14px}
+.slots span{width:42px;height:52px;border-bottom:4px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:800}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tile{width:50px;height:54px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);font-size:24px;font-weight:800}
+.tile:disabled{visibility:hidden}
+.fb{position:fixed;inset-inline:0;bottom:0;padding:16px max(16px,4vw) 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:19px}
+.fb.g{background:var(--gs);color:var(--g)}.fb.r{background:var(--rs);color:var(--r)}
+.fb .btn.main{min-width:160px}
+.done{text-align:center;padding-top:20px}
+.done .stars svg{width:64px;height:64px;animation:pop .5s backwards}
+.done .stars svg:nth-child(2){animation-delay:.15s}.done .stars svg:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}
+.wl{list-style:none;padding:0;display:grid;gap:6px;text-align:start;margin:16px 0}
+.wl li{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:6px 10px;border:2px solid var(--line)}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:10px;flex-wrap:wrap}
+.rain{position:relative;height:min(58vh,440px);background:linear-gradient(var(--bs),var(--card));border-radius:22px;overflow:hidden;border:2px solid var(--line)}
+.drop{position:absolute;top:0;border:0;border-radius:14px;padding:8px 14px;background:var(--b);color:#fff;font-weight:700;font-size:18px;white-space:nowrap;box-shadow:0 4px 0 color-mix(in srgb,var(--b) 60%,#000)}
+.drop.no{background:var(--r)}
+.target{font-size:28px;font-weight:800;text-align:center;margin:0 0 10px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{min-height:86px;border-radius:16px;border:2px solid var(--line);background:var(--b);color:transparent;font-weight:700;font-size:17px;padding:6px}
+.mc.show{background:var(--card);color:var(--ink)}.mc.ok{background:var(--gs);color:var(--g);border-color:var(--g)}
+.timer{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}.timer i{display:block;height:100%;background:var(--o);width:100%}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tf button{min-height:72px;font-size:24px}
+.stage{display:grid;gap:10px;margin:12px 0}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:16px;border:2px solid transparent}
+.line.now{border-color:var(--o);background:color-mix(in srgb,var(--o) 8%,var(--card))}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.line .who{font-size:13px;color:var(--mute);font-weight:700}
+.line .e{direction:ltr;text-align:left;font-size:19px;font-weight:600}
+.line .t{font-size:15px;color:var(--mute)}
+.hideAr .line .t{display:none}
+.w{cursor:pointer;border-radius:4px}.w:hover{background:var(--bs)}
+#pop{position:fixed;z-index:60;inset-inline:16px;bottom:16px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:18px}
+#pop[hidden]{display:none}
+#pop .spk{background:rgba(255,255,255,.15);color:inherit}
+.lyr{display:grid;gap:6px;margin:12px 0}
+.lyr div{padding:8px 12px;border-radius:14px}
+.lyr .e{direction:ltr;text-align:left;font-size:21px;font-weight:700}
+.lyr .now{background:var(--y);color:#1D1B26}
+.lyr .now .t{color:#1D1B26}
+.lyr input{width:7.5em;border:0;border-bottom:3px solid var(--b);background:transparent;font-size:19px;text-align:center;direction:ltr}
+.lyr input.ok{border-color:var(--g);color:var(--g)}.lyr input.no{border-color:var(--r);color:var(--r)}
+#toast{position:fixed;z-index:70;top:14px;inset-inline:16px;margin:0 auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font-weight:700;text-align:center;transition:opacity .3s,transform .3s;opacity:0;transform:translateY(-20px);pointer-events:none}
+#toast.on{opacity:1;transform:none}
+</style>
+<div id="ov" hidden role="dialog" aria-modal="true">
+  <div class="ovh"><button class="x" id="ox" aria-label="إغلاق">×</button><div class="bar"><i id="opb"></i></div></div>
+  <div id="ob"></div>
+</div>
+<div id="pop" hidden></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+const rnd=a=>a[Math.random()*a.length|0];
+
+const IC={
+spk:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+star:(on=1)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#FFC531':'#D9D2C3'}" stroke="${on?'#D99A00':'#BDB5A5'}" stroke-width="1.2"/></svg>`,
+play:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'
+};
+
+/* ---------- content: 36 units, 540 words ---------- */
+const U=[
+{id:'abc',s:1,t:'The Alphabet',ar:'الحروف',alpha:1,tip:'الإنجليزية فيها 26 حرفاً. اسم الحرف يختلف أحياناً عن صوته داخل الكلمة: C اسمه سي لكنه في cat يُنطق ك.'},
+{id:'greet',s:1,t:'Greetings',ar:'التحيات',tip:'Hello تصلح للجميع، وHi أكثر عفوية بين الأصدقاء.',w:'hello=مرحباً,hi=أهلاً,goodbye=مع السلامة,please=من فضلك,thank you=شكراً,yes=نعم,no=لا,sorry=آسف,good morning=صباح الخير,good night=تصبح على خير,welcome=أهلاً وسهلاً,friend=صديق,name=اسم,how are you=كيف حالك,fine=بخير'},
+{id:'num',s:1,t:'Numbers',ar:'الأرقام',tip:'الأرقام من 13 إلى 19 تنتهي بـ teen مثل thirteen وfifteen.',w:'one=واحد,two=اثنان,three=ثلاثة,four=أربعة,five=خمسة,six=ستة,seven=سبعة,eight=ثمانية,nine=تسعة,ten=عشرة,eleven=أحد عشر,twelve=اثنا عشر,twenty=عشرون,hundred=مئة,thousand=ألف'},
+{id:'col',s:1,t:'Colors',ar:'الألوان',tip:'الصفة تأتي قبل الاسم: a red car وليس a car red.',w:'red=أحمر,blue=أزرق,green=أخضر,yellow=أصفر,black=أسود,white=أبيض,orange=برتقالي,pink=وردي,brown=بني,gray=رمادي,purple=بنفسجي,gold=ذهبي,dark=غامق,light=فاتح,color=لون'},
+{id:'fam',s:1,t:'Family',ar:'العائلة',tip:"نضيف 's للملكية: Ali's mother تعني أم علي.",w:'family=عائلة,mother=أم,father=أب,brother=أخ,sister=أخت,son=ابن,daughter=ابنة,baby=طفل رضيع,grandmother=جدة,grandfather=جد,uncle=عم أو خال,aunt=عمة أو خالة,cousin=ابن العم أو الخال,husband=زوج,wife=زوجة'},
+{id:'body',s:1,t:'The Body',ar:'الجسم',tip:'بعض الجموع شاذة: tooth تصبح teeth، وfoot تصبح feet.',w:'head=رأس,eye=عين,ear=أذن,nose=أنف,mouth=فم,hand=يد,foot=قدم,leg=ساق,arm=ذراع,hair=شعر,face=وجه,tooth=سن,heart=قلب,back=ظهر,finger=إصبع'},
+{id:'food',s:1,t:'Food & Drink',ar:'الطعام والشراب',tip:'بعض الأسماء لا تُعد مثل water وrice وmilk، فنقول some water وليس a water.',w:'water=ماء,bread=خبز,rice=رز,milk=حليب,tea=شاي,coffee=قهوة,egg=بيضة,meat=لحم,chicken=دجاج,fish=سمك,apple=تفاحة,banana=موزة,sugar=سكر,salt=ملح,juice=عصير'},
+{id:'home',s:1,t:'At Home',ar:'في البيت',tip:'in للداخل: in the kitchen، وon للسطح: on the table.',w:'house=بيت,room=غرفة,door=باب,window=نافذة,bed=سرير,chair=كرسي,table=طاولة,kitchen=مطبخ,bathroom=حمّام,key=مفتاح,floor=أرضية,wall=جدار,lamp=مصباح,garden=حديقة,roof=سطح'},
+{id:'ani',s:1,t:'Animals',ar:'الحيوانات',tip:'الجمع غالباً بإضافة s: cats وdogs. لكن mouse تصبح mice وsheep تبقى sheep.',w:'cat=قطة,dog=كلب,bird=طائر,horse=حصان,cow=بقرة,sheep=خروف,camel=جمل,lion=أسد,tiger=نمر,elephant=فيل,monkey=قرد,mouse=فأر,rabbit=أرنب,snake=أفعى,duck=بطة'},
+{id:'clo',s:1,t:'Clothes',ar:'الملابس',tip:'put on للبس، وtake off للخلع: Put on your coat.',w:'shirt=قميص,trousers=بنطلون,dress=فستان,shoes=حذاء,hat=قبعة,coat=معطف,jacket=سترة,socks=جوارب,skirt=تنورة,bag=حقيبة,watch=ساعة يد,glasses=نظارات,scarf=وشاح,belt=حزام,pocket=جيب'},
+{id:'time',s:1,t:'Time & Days',ar:'الوقت والأيام',tip:'أيام الأسبوع والأشهر تبدأ دائماً بحرف كبير: Monday وJuly.',w:'day=يوم,week=أسبوع,month=شهر,year=سنة,today=اليوم,tomorrow=غداً,yesterday=أمس,morning=صباح,night=ليل,hour=ساعة,minute=دقيقة,now=الآن,Monday=الاثنين,Friday=الجمعة,Sunday=الأحد'},
+{id:'pro',s:2,t:'Who? What? Where?',ar:'الضمائر وأدوات السؤال',tip:'كلمة السؤال تأتي أولاً: Where is the bank? What is your name?',w:'I=أنا,you=أنت,he=هو,she=هي,we=نحن,they=هم,this=هذا,that=ذلك,here=هنا,there=هناك,what=ماذا,where=أين,who=من,when=متى,why=لماذا'},
+{id:'v1',s:2,t:'Action Verbs',ar:'أفعال الحركة',tip:'مع he وshe وit نضيف s للفعل في المضارع: she eats وhe runs.',w:'go=يذهب,come=يأتي,eat=يأكل,drink=يشرب,sleep=ينام,walk=يمشي,run=يركض,sit=يجلس,stand=يقف,see=يرى,hear=يسمع,speak=يتكلم,read=يقرأ,write=يكتب,open=يفتح'},
+{id:'adj1',s:2,t:'Describing Words',ar:'الصفات',tip:'للمقارنة نضيف er ثم than: Ali is taller than Sara.',w:'big=كبير,small=صغير,hot=حار,cold=بارد,new=جديد,old=قديم,good=جيد,bad=سيئ,happy=سعيد,sad=حزين,fast=سريع,slow=بطيء,tall=طويل,short=قصير,beautiful=جميل'},
+{id:'plc',s:2,t:'Places',ar:'الأماكن',tip:'a قبل صوت ساكن، وan قبل صوت متحرك: a bank لكن an airport.',w:'school=مدرسة,hospital=مستشفى,market=سوق,shop=متجر,street=شارع,city=مدينة,village=قرية,park=منتزه,mosque=مسجد,bank=مصرف,restaurant=مطعم,airport=مطار,station=محطة,office=مكتب,library=مكتبة'},
+{id:'wea',s:2,t:'Weather & Seasons',ar:'الطقس والفصول',tip:'نصف الطقس بـ It is: It is cold today.',w:'sun=شمس,rain=مطر,wind=ريح,cloud=غيمة,snow=ثلج,sky=سماء,warm=دافئ,cool=معتدل البرودة,storm=عاصفة,summer=صيف,winter=شتاء,spring=ربيع,autumn=خريف,weather=طقس,sunny=مشمس'},
+{id:'job',s:2,t:'Jobs',ar:'المهن',tip:'لا تنسَ a قبل المهنة: I am a teacher.',w:'teacher=معلم,doctor=طبيب,nurse=ممرض,engineer=مهندس,driver=سائق,cook=طباخ,farmer=فلاح,police officer=شرطي,student=طالب,worker=عامل,pilot=طيار,dentist=طبيب أسنان,lawyer=محامٍ,artist=فنان,manager=مدير'},
+{id:'v2',s:2,t:'Everyday Verbs',ar:'أفعال يومية',tip:'want to + فعل: I want to learn English.',w:'like=يحب,love=يعشق,want=يريد,need=يحتاج,have=يملك,make=يصنع,do=يفعل,give=يعطي,take=يأخذ,buy=يشتري,sell=يبيع,know=يعرف,think=يفكر,help=يساعد,play=يلعب'},
+{id:'sch',s:2,t:'At School',ar:'في المدرسة',tip:'الأمر يبدأ بالفعل مباشرة: Open your book. Listen, please.',w:'book=كتاب,pen=قلم حبر,pencil=قلم رصاص,paper=ورقة,class=صف,lesson=درس,homework=واجب منزلي,exam=امتحان,question=سؤال,answer=جواب,word=كلمة,letter=حرف,number=رقم,desk=منضدة,learn=يتعلم'},
+{id:'trv',s:3,t:'Travel',ar:'السفر',tip:'المستقبل المخطط له: I am going to travel tomorrow.',w:'trip=رحلة,ticket=تذكرة,passport=جواز سفر,hotel=فندق,plane=طائرة,train=قطار,bus=حافلة,car=سيارة,map=خريطة,luggage=أمتعة,visa=تأشيرة,flight=رحلة جوية,arrive=يصل,leave=يغادر,tourist=سائح'},
+{id:'shp',s:3,t:'Shopping',ar:'التسوق',tip:'للسؤال عن السعر: How much is this? وللجمع: How much are these?',w:'price=سعر,money=مال,cheap=رخيص,expensive=غالٍ,pay=يدفع,cash=نقد,card=بطاقة,discount=تخفيض,customer=زبون,size=مقاس,receipt=إيصال,sale=تنزيلات,cost=يكلّف,change=الباقي من النقود,free=مجاني'},
+{id:'hlt',s:3,t:'Health',ar:'الصحة',tip:'نستخدم have مع الأمراض: I have a headache.',w:'sick=مريض,pain=ألم,medicine=دواء,fever=حمّى,cough=سعال,headache=صداع,healthy=صحي,rest=راحة,appointment=موعد,pharmacy=صيدلية,injury=إصابة,blood=دم,flu=إنفلونزا,tired=متعب,exercise=تمرين رياضي'},
+{id:'fel',s:3,t:'Feelings',ar:'المشاعر',tip:'I feel + صفة: I feel nervous before exams.',w:'angry=غاضب,afraid=خائف,excited=متحمس,bored=ملول,worried=قلق,proud=فخور,surprised=متفاجئ,nervous=متوتر,calm=هادئ,lonely=وحيد,shy=خجول,jealous=غيور,grateful=ممتن,confused=محتار,hopeful=متفائل'},
+{id:'spt',s:3,t:'Sports',ar:'الرياضة',tip:'الماضي المنتظم بإضافة ed: play تصبح played.',w:'football=كرة القدم,team=فريق,player=لاعب,goal=هدف,match=مباراة,win=يفوز,lose=يخسر,score=نتيجة المباراة,coach=مدرب,swim=يسبح,ball=كرة,race=سباق,champion=بطل,stadium=ملعب,referee=حكم'},
+{id:'tec',s:3,t:'Technology',ar:'التكنولوجيا',tip:'Can للقدرة وللطلب المهذب: Can I use your charger?',w:'phone=هاتف,computer=حاسوب,internet=إنترنت,screen=شاشة,message=رسالة,password=كلمة السر,download=تنزيل,app=تطبيق,camera=كاميرا,battery=بطارية,charger=شاحن,website=موقع إلكتروني,email=بريد إلكتروني,video=فيديو,online=متصل بالإنترنت'},
+{id:'v3',s:3,t:'More Verbs',ar:'أفعال أكثر',tip:'بعض الأفعال ماضيها شاذ: begin تصبح began، وbreak تصبح broke.',w:'begin=يبدأ,finish=ينهي,try=يحاول,wait=ينتظر,ask=يسأل,reply=يردّ,remember=يتذكر,forget=ينسى,understand=يفهم,believe=يصدّق,choose=يختار,carry=يحمل,break=يكسر,build=يبني,send=يرسل'},
+{id:'nat',s:3,t:'Nature',ar:'الطبيعة',tip:'نستخدم the مع الأشياء الفريدة: the sun وthe moon.',w:'tree=شجرة,flower=زهرة,river=نهر,sea=بحر,mountain=جبل,desert=صحراء,forest=غابة,lake=بحيرة,island=جزيرة,stone=حجر,sand=رمل,grass=عشب,moon=قمر,star=نجمة,earth=الأرض'},
+{id:'adj2',s:3,t:'Opposites',ar:'الأضداد',tip:'الصفات الطويلة نقارنها بـ more: more important وليس importanter.',w:'easy=سهل,difficult=صعب,clean=نظيف,dirty=متسخ,rich=غني,poor=فقير,strong=قوي,weak=ضعيف,full=ممتلئ,empty=فارغ,loud=صاخب,early=مبكر,late=متأخر,important=مهم,different=مختلف'},
+{id:'kit',s:3,t:'Cooking',ar:'الطبخ',tip:'رتّب التعليمات: first ثم then ثم finally.',w:'boil=يغلي,fry=يقلي,cut=يقطع,knife=سكين,spoon=ملعقة,fork=شوكة,plate=صحن,cup=كوب,bottle=قنينة,oven=فرن,fridge=ثلاجة,breakfast=فطور,lunch=غداء,dinner=عشاء,delicious=لذيذ'},
+{id:'wrk',s:4,t:'Work',ar:'العمل',tip:'المضارع التام لما بدأ ويستمر: I have worked here for two years.',w:'job=وظيفة,salary=راتب,company=شركة,meeting=اجتماع,boss=مدير العمل,colleague=زميل,career=مسيرة مهنية,interview=مقابلة,experience=خبرة,skill=مهارة,project=مشروع,deadline=موعد نهائي,contract=عقد,hire=يوظّف,resign=يستقيل'},
+{id:'soc',s:4,t:'Society',ar:'المجتمع',tip:'الكلمات المنتهية بـ tion غالباً أسماء: election وtradition.',w:'government=حكومة,law=قانون,country=بلد,citizen=مواطن,culture=ثقافة,tradition=تقليد,language=لغة,history=تاريخ,religion=دين,population=عدد السكان,community=مجتمع محلي,election=انتخابات,rights=حقوق,peace=سلام,freedom=حرية'},
+{id:'abs',s:4,t:'Ideas',ar:'المعاني المجردة',tip:'نقول make a mistake وليس do a mistake.',w:'idea=فكرة,problem=مشكلة,solution=حل,reason=سبب,result=نتيجة,opinion=رأي,future=مستقبل,past=الماضي,success=نجاح,mistake=خطأ,chance=فرصة,knowledge=معرفة,truth=حقيقة,dream=حلم,effort=جهد'},
+{id:'phr',s:4,t:'Phrasal Verbs',ar:'الأفعال المركبة',tip:'حرف الجر يغيّر المعنى: give تعني يعطي، لكن give up تعني يستسلم.',w:'get up=ينهض من النوم,give up=يستسلم,look for=يبحث عن,find out=يكتشف,turn on=يشغّل,turn off=يطفئ,pick up=يلتقط,put on=يرتدي,take off=يخلع أو تقلع,look after=يعتني بـ,come back=يعود,go out=يخرج,set up=يؤسس,run out of=ينفد منه,carry on=يواصل'},
+{id:'con',s:4,t:'Linking Words',ar:'أدوات الربط',tip:'However تأتي غالباً في بداية الجملة وبعدها فاصلة.',w:'because=لأن,but=لكن,and=و,or=أو,so=لذلك,although=رغم أن,however=ومع ذلك,if=إذا,unless=إلا إذا,while=بينما,before=قبل,after=بعد,until=حتى,also=أيضاً,therefore=لذا فإن'},
+{id:'v4',s:4,t:'Smart Verbs',ar:'أفعال متقدمة',tip:'بعد suggest وavoid يأتي الفعل مع ing: avoid eating late.',w:'improve=يحسّن,decide=يقرر,explain=يشرح,describe=يصف,compare=يقارن,suggest=يقترح,prefer=يفضّل,expect=يتوقع,prepare=يحضّر,protect=يحمي,increase=يزيد,reduce=يقلل,achieve=يحقق,develop=يطوّر,avoid=يتجنب'},
+{id:'med',s:4,t:'Movies & Music',ar:'الأفلام والموسيقى',tip:'نقول watch a series وlisten to a song، فـ listen تحتاج to.',w:'movie=فيلم,series=مسلسل,episode=حلقة,actor=ممثل,song=أغنية,singer=مغني,music=موسيقى,news=أخبار,story=قصة,character=شخصية,scene=مشهد,audience=جمهور,ending=نهاية,funny=مضحك,exciting=مثير'},
+{id:'per',s:4,t:'Personality',ar:'الشخصية',tip:'لتلطيف الصفة السلبية قل a bit: He is a bit lazy.',w:'kind=لطيف,honest=صادق,clever=ذكي,lazy=كسول,brave=شجاع,polite=مهذب,rude=وقح,generous=كريم,patient=صبور,friendly=ودود,serious=جاد,creative=مبدع,selfish=أناني,careful=حذر,confident=واثق'}
+];
+const ALPHA='A=إيه=apple=تفاحة,B=بي=ball=كرة,C=سي=cat=قطة,D=دي=dog=كلب,E=إي=egg=بيضة,F=إف=fish=سمكة,G=جي=goat=ماعز,H=إيتش=hat=قبعة,I=آي=ice=ثلج,J=جيه=juice=عصير,K=كيه=key=مفتاح,L=إل=lion=أسد,M=إم=moon=قمر,N=إن=nose=أنف,O=أو=orange=برتقالة,P=پي=pen=قلم,Q=كيو=queen=ملكة,R=آر=rain=مطر,S=إس=sun=شمس,T=تي=tea=شاي,U=يو=umbrella=مظلة,V=ڤي=van=شاحنة صغيرة,W=دَبليو=water=ماء,X=إكس=box=صندوق,Y=واي=yellow=أصفر,Z=زِد=zebra=حمار وحشي'.split(',').map(p=>{const [en,ar,ex,exa]=p.split('=');return {en,ar,ex:ex+' — '+exa,say:`${en}. ${en} as in ${ex}.`,alpha:1}});
+U.forEach(u=>{u.words=u.alpha?ALPHA:u.w.split(',').map(p=>{const [en,ar]=p.split('=');return {en:en.trim(),ar:ar.trim()}})});
+const STAGES=[[1,'البداية','الحروف وأول 150 كلمة'],[2,'الأساس','أفعال وصفات وأماكن'],[3,'الانطلاق','كلام الحياة اليومية'],[4,'الطلاقة','العمل والأفكار والربط'],[5,'الاحتراف','دروس ذكية حتى 5000 كلمة']];
+const LV={1:'A1 beginner',2:'A1 beginner',3:'A2 elementary',4:'B1 intermediate',5:'B2 upper-intermediate'};
+
+const SENT=[
+[1,'My name is Ali.','اسمي علي.'],[1,'I am from Iraq.','أنا من العراق.'],[1,'How are you today?','كيف حالك اليوم؟'],[1,'I like green tea.','أحب الشاي الأخضر.'],[1,'Where is the station?','أين المحطة؟'],[1,'She is my sister.','هي أختي.'],[1,'My father is a doctor.','أبي طبيب.'],[1,'I have two brothers.','لدي أخوان.'],[1,'The cat is under the table.','القطة تحت الطاولة.'],[1,'I want to learn English.','أريد أن أتعلم الإنجليزية.'],[1,"I don't understand.",'لا أفهم.'],[1,'It is hot today.','الجو حار اليوم.'],
+[2,'We go to school every day.','نذهب إلى المدرسة كل يوم.'],[2,'Can I have the bill, please?','هل يمكنني الحصول على الفاتورة من فضلك؟'],[2,'Can you speak slowly, please?','هل يمكنك التحدث ببطء من فضلك؟'],[2,'I need a ticket to Baghdad.','أحتاج تذكرة إلى بغداد.'],[2,'How much is this shirt?','بكم هذا القميص؟'],[2,'I am tired but happy.','أنا متعب لكن سعيد.'],[2,'I usually get up at six.','عادة أستيقظ في السادسة.'],[2,'Could you help me, please?','هل يمكنك مساعدتي من فضلك؟'],[2,'I will call you tomorrow.','سأتصل بك غداً.'],[2,'We are watching a new series.','نحن نشاهد مسلسلاً جديداً.'],
+[3,'If it rains, we will stay at home.','إذا أمطرت سنبقى في البيت.'],[3,'She has been learning English for a year.','إنها تتعلم الإنجليزية منذ سنة.'],[3,'I am looking for a job.','أنا أبحث عن عمل.'],[3,'This book is more interesting than that one.','هذا الكتاب أكثر تشويقاً من ذلك.'],[3,'Never give up on your dreams.','لا تتخلَّ أبداً عن أحلامك.'],[3,'I have never been to London.','لم أذهب إلى لندن من قبل.'],[3,'Although it was late, we carried on working.','رغم أن الوقت كان متأخراً، واصلنا العمل.'],[3,'Practice makes perfect.','التمرين يصنع الإتقان.']
+];
+const WPROMPTS=[[1,'Write 3 sentences about yourself: your name, your city and your age.','اكتب 3 جمل عن نفسك: اسمك ومدينتك وعمرك.'],[1,'Describe your family.','صف عائلتك.'],[1,'What do you eat for breakfast?','ماذا تأكل على الفطور؟'],[2,'Write about your last weekend.','اكتب عن عطلتك الأسبوعية الماضية.'],[2,'Describe your favorite place in your city.','صف مكانك المفضل في مدينتك.'],[2,'Write a short message inviting a friend to dinner.','اكتب رسالة قصيرة تدعو فيها صديقاً إلى العشاء.'],[3,'What are the good and bad sides of social media?','ما إيجابيات وسلبيات وسائل التواصل الاجتماعي؟'],[3,'Describe your dream job and why you want it.','صف وظيفة أحلامك ولماذا تريدها.'],[3,'Write an email to a company to apply for a job.','اكتب بريداً إلكترونياً لشركة تتقدم فيه لوظيفة.']];
+
+const CH={Ali:['علي','#2850E0','rounded',.95],Emma:['إيما','#E0431F','airy',1.25],Officer:['ضابط الجوازات','#4A4458','buttery',.8],Clerk:['الموظف','#178A4E','buttery',.85],Sara:['سارة','#B5338A','glassy',1.15],Manager:['المديرة','#7A5A00','glassy',1.05]};
+const EPS=[
+{t:'Hello, London!',ar:'مرحباً يا لندن!',lv:'A1',c:'#2850E0',l:[['Officer','Good morning. Passport, please.','صباح الخير. جواز السفر من فضلك.'],['Ali','Good morning. Here you are.','صباح الخير. تفضل.'],['Officer','What is your name?','ما اسمك؟'],['Ali','My name is Ali. I am from Iraq.','اسمي علي. أنا من العراق.'],['Officer','Why are you in London?','لماذا أنت في لندن؟'],['Ali','I am a student. I want to learn English.','أنا طالب. أريد أن أتعلم الإنجليزية.'],['Officer','Welcome to London!','أهلاً بك في لندن!'],['Emma',"Excuse me, are you Ali? I'm Emma, from the school.",'عذراً، هل أنت علي؟ أنا إيما، من المدرسة.'],['Ali','Yes! Nice to meet you, Emma.','نعم! سررت بلقائك يا إيما.'],['Emma','Nice to meet you too. Oh no... where is your bag?','وأنا أيضاً. أوه لا... أين حقيبتك؟']],q:[['Where is Ali from?','من أين علي؟',['Iraq','London','Egypt']],['What is Ali?','ماذا يعمل علي؟',['a student','a doctor','a pilot']],['Who is Emma?','من هي إيما؟',['from the school','a police officer',"Ali's sister"]]]},
+{t:'The Lost Bag',ar:'الحقيبة الضائعة',lv:'A1',c:'#E0431F',l:[['Ali','Hello. I lost my bag. It is big and blue.','مرحباً. أضعت حقيبتي. إنها كبيرة وزرقاء.'],['Clerk','What is in the bag?','ماذا في الحقيبة؟'],['Ali','My clothes, my books and a gift for my mother.','ملابسي وكتبي وهدية لأمي.'],['Clerk','Please wait here... Is this your bag?','انتظر هنا من فضلك... هل هذه حقيبتك؟'],['Ali','No, that bag is red. My bag is blue.','لا، تلك الحقيبة حمراء. حقيبتي زرقاء.'],['Emma',"Don't worry, Ali. Let's have some tea and wait.",'لا تقلق يا علي. لنشرب الشاي وننتظر.'],['Ali','Good idea. I love tea!','فكرة جيدة. أحب الشاي!'],['Clerk','Excuse me! We found a blue bag!','عذراً! وجدنا حقيبة زرقاء!'],['Ali','Thank you so much!','شكراً جزيلاً!'],['Emma','But Ali... this bag has a name on it. It says Sara.','لكن يا علي... على هذه الحقيبة اسم. مكتوب سارة.']],q:[["What color is Ali's bag?",'ما لون حقيبة علي؟',['blue','red','black']],['What is in the bag?','ماذا في الحقيبة؟',['clothes, books and a gift','food and water','a phone and a key']],['What name is on the bag?','ما الاسم المكتوب على الحقيبة؟',['Sara','Emma','Ali']]]},
+{t:'Who Is Sara?',ar:'من هي سارة؟',lv:'A2',c:'#B5338A',l:[['Sara','Hello? I think you have my bag. And I have yours!','ألو؟ أظن أن حقيبتي معك. وحقيبتك معي!'],['Ali',"Really? That's great news! Where are you?",'حقاً؟ هذا خبر رائع! أين أنتِ؟'],['Sara',"I'm at a café near the big park, next to the library.",'أنا في مقهى قرب المنتزه الكبير، بجانب المكتبة.'],['Ali','How can I get there?','كيف أصل إلى هناك؟'],['Sara','Take bus number twelve, then walk straight for five minutes.','اركب الحافلة رقم اثني عشر، ثم امشِ مباشرة خمس دقائق.'],['Emma','I know that café! Their cakes are delicious.','أعرف ذلك المقهى! كعكاتهم لذيذة.'],['Ali','Thank you, Sara. We are coming now.','شكراً يا سارة. نحن قادمون الآن.'],['Sara','Wait... are you Ali from Baghdad? I think we went to the same school!','انتظر... هل أنت علي من بغداد؟ أظن أننا درسنا في المدرسة نفسها!']],q:[['Where is Sara?','أين سارة؟',['at a café near the park','at the airport','at home']],['Which bus should Ali take?','أي حافلة يركب علي؟',['number twelve','number two','number twenty']],['What does Sara remember?','ماذا تتذكر سارة؟',['they went to the same school','Ali is her cousin','Ali likes cake']]]},
+{t:'The Interview',ar:'المقابلة',lv:'B1',c:'#178A4E',l:[['Manager','Thank you for coming. Could you tell me about yourself?','شكراً لحضورك. هل تحدثني عن نفسك؟'],['Ali',"Of course. I'm an engineering student, and I've been living in London for six months.",'بالطبع. أنا طالب هندسة، وأعيش في لندن منذ ستة أشهر.'],['Manager','Why do you want to work with us?','لماذا تريد العمل معنا؟'],['Ali','Because your company builds smart solutions, and I want to develop my skills.','لأن شركتكم تبني حلولاً ذكية، وأريد أن أطور مهاراتي.'],['Manager','What is your biggest weakness?','ما أكبر نقطة ضعف لديك؟'],['Ali',"Sometimes I'm too careful, so I check my work twice. However, I'm learning to be faster.",'أحياناً أكون حذراً أكثر من اللازم فأراجع عملي مرتين. ومع ذلك أتعلم أن أكون أسرع.'],['Manager','Good answer. Do you have any questions for me?','جواب جيد. هل لديك أسئلة لي؟'],['Ali','Yes. What does a normal day look like here?','نعم. كيف يبدو اليوم العادي هنا؟'],['Manager',"Busy, but fun. We'll call you next week.",'مزدحم لكنه ممتع. سنتصل بك الأسبوع القادم.'],['Sara','So? How did it go?','إذاً؟ كيف جرت المقابلة؟'],['Ali',"I think it went well... but my phone has been ringing for an hour, and I don't know this number.",'أظنها جرت جيداً... لكن هاتفي يرن منذ ساعة، ولا أعرف هذا الرقم.']],q:[['What does Ali study?','ماذا يدرس علي؟',['engineering','medicine','music']],['How long has Ali lived in London?','منذ متى يعيش علي في لندن؟',['six months','six years','one week']],["What is Ali's weakness?",'ما نقطة ضعف علي؟',['he is too careful','he is always late','he is lazy']]]}
+];
+const SONGS=[
+{t:'Rainbow Song',ar:'أغنية قوس قزح',lv:'A1',c:'#FF5A36',l:[['Red like an apple, sweet and bright,','أحمر مثل تفاحة، حلوة ومشرقة،','apple'],['Yellow like the sun, a warm gold light,','أصفر مثل الشمس، ضوء ذهبي دافئ،','sun'],['Green like the grass under my feet,','أخضر مثل العشب تحت قدميّ،','grass'],['Blue like the sky, so calm and sweet.','أزرق مثل السماء، هادئة وجميلة.','sky'],['Colors, colors, all around,','ألوان، ألوان، في كل مكان،','around'],['Look up, look left, look at the ground!','انظر للأعلى، لليسار، انظر إلى الأرض!','ground']]},
+{t:'Morning Rap',ar:'راب الصباح',lv:'A1',c:'#2850E0',l:[["Wake up, get up, it's seven o'clock,",'استيقظ، انهض، الساعة السابعة،','seven'],['Wash my face and put on my socks,','أغسل وجهي وأرتدي جواربي،','socks'],['Eat my breakfast, drink my tea,','آكل فطوري، أشرب شايي،','tea'],["Grab my bag, now where's my key?",'آخذ حقيبتي، أين مفتاحي الآن؟','key'],['Out the door, I run, run, run,','خارج الباب، أركض، أركض، أركض،','run'],["Learning English? Yes, it's fun!",'تعلم الإنجليزية؟ نعم، إنه ممتع!','fun']]},
+{t:'Seven Days',ar:'سبعة أيام',lv:'A2',c:'#178A4E',l:[['Monday, Tuesday, start the week,','الاثنين، الثلاثاء، نبدأ الأسبوع،','week'],['Wednesday, new words I speak,','الأربعاء، أنطق كلمات جديدة،','speak'],['Thursday, Friday, almost there,','الخميس، الجمعة، اقتربنا،','there'],['Saturday, Sunday, sun and air.','السبت، الأحد، شمس وهواء.','air'],['Seven days and every one,','سبعة أيام وكل يوم منها،','one'],["One more step, and I'm not done!",'خطوة أخرى، ولم أنتهِ بعد!','done']]},
+{t:'Carry On',ar:'واصل',lv:'B1',c:'#B5338A',l:[['When the road is long and the night is cold,','عندما يطول الطريق ويبرد الليل،','cold'],['Remember the dreams that you used to hold,','تذكّر الأحلام التي كنت تحملها،','hold'],['Every mistake is a lesson learned,','كل خطأ درس مستفاد،','learned'],["Every page is a bridge you've earned.",'كل صفحة جسر استحققته.','earned'],["So carry on, don't give up today,",'فواصل، لا تستسلم اليوم،','today'],['Word by word, you will find your way.','كلمة بكلمة، ستجد طريقك.','way']]}
+];
+const SCEN=[['cafe','في المقهى','You are a friendly barista in a London café. Greet the customer and ask what they would like to order.'],['airport','في المطار','You are a polite passport officer at a London airport. Ask the traveller simple questions about their trip.'],['friend','صديق جديد','You are Emma, a friendly British student meeting the learner for the first time. Ask about their hometown, family and hobbies.'],['interview','مقابلة عمل','You are a kind manager interviewing the learner for a junior job. Ask one interview question at a time.'],['free','حديث حر','You are a friendly English conversation partner. Ask the learner about their day and interests.']];
+const AITOPICS=['الطبخ','كرة القدم','المستشفى','البيع والشراء','الإنترنت','السيارات','المشاعر','البيئة','الدراسة الجامعية','الأعمال','القانون','العلوم'];
+
+/* ---------- state ---------- */
+const KEY='eq-state-v1';
+const blankDay=()=>({d:'',xp:0,lessons:0,games:0,speak:0,review:0,bonus:0});
+const blank=()=>({xp:0,streak:0,last:'',done:{},srs:{},ai:[],day:blankDay(),badges:{},eps:{},songs:{},talks:0,writes:0,stage:1,best:{},name:'',color:0,joined:'',hist:{},wk:{w:'',xp:0}});
+let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+function today(o=0){const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dnum(s){if(!s)return 0;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()}
+const cap=n=>window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+let dbDoc=null,dbBusy=false,dbAgain=false,dbTimer=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(dbTimer);dbTimer=setTimeout(()=>{dbPush();pushPlayer()},2500)}
+async function dbPush(){if(!dbDoc)return;if(dbBusy){dbAgain=true;return}dbBusy=true;try{await dbDoc.set({s:JSON.stringify(S),xp:S.xp})}catch(e){}dbBusy=false;if(dbAgain){dbAgain=false;dbPush()}}
+function hydrate(raw){const n=Object.assign(blank(),raw);n.day=Object.assign(blankDay(),n.day||{});n.wk=Object.assign({w:'',xp:0},n.wk||{});n.hist=n.hist&&typeof n.hist==='object'?n.hist:{};return n}
+/* ---------- league: shared players collection ---------- */
+let DB=null,ME=null,CANW=null,OWNER=false,LSTATE='loading',PLAYERS=[],lMode='wk',lOpen='';
+function weekKey(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+const COLORS=['#2850E0','#E0431F','#178A4E','#B5338A','#7A5A00','#4A4458','#0E7C86','#C2410C'];
+const SBU='https://vrzdhthdpuvuhjleokbt.supabase.co',SBK='sb_publishable_S405mZEmdqb87DB5HqxHPQ_lQpMB0w6';
+async function rpc(fn,args){const r=await fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok)throw {code:'http',status:r.status};return r.json()}
+let pBusy=false,pAgain=false,lastPushed='',BOARD=[],STATS=null,MYRANK=null,boardErr=false;
+function playerBody(){return {name:S.name,c:S.color||0,xp:S.xp,wk:{w:weekKey(),xp:S.wk.w===weekKey()?S.wk.xp:0},td:{d:today(),xp:S.day.d===today()?S.day.xp:0},streak:streakNow(),words:learned(),stage:S.stage,badges:Object.keys(S.badges).length,eps:Object.keys(S.eps).length,joined:S.joined||today()}}
+function progressCopy(){const c=Object.assign({},S);delete c.psec;delete c.pid;return c}
+async function pushPlayer(){if(!S.pid||!S.name)return;const b=playerBody();const body={name:b.name,c:b.c,xp:b.xp,wk_key:b.wk.w,wk_xp:b.wk.xp,td_key:b.td.d,td_xp:b.td.xp,streak:b.streak,words:b.words,stage:b.stage,badges:b.badges,eps:b.eps};const k=JSON.stringify(body);if(k===lastPushed)return;if(pBusy){pAgain=true;return}pBusy=true;
+  try{body.progress=progressCopy();const ok=await rpc('sync_player',{p_id:S.pid,p_secret:S.psec,p:body});if(ok===false){toast('تعذّر حفظ تقدمك في المنافسة')}else lastPushed=k}catch(e){}
+  pBusy=false;if(pAgain){pAgain=false;pushPlayer()}}
+function rowToP(r){return {id:r.id,name:r.name,c:r.color,xp:r.xp,wk:{w:weekKey(),xp:r.wk_xp},td:{d:today(),xp:r.td_xp},streak:r.streak,words:r.words,stage:r.stage,badges:r.badges,eps:r.eps,joined:r.joined}}
+let boardTok=0;
+async function loadBoard(){const tok=++boardTok;try{const [rows,st,rk]=await Promise.all([rpc('get_board',{p_mode:lMode,p_week:weekKey(),p_day:today(),p_limit:100}),rpc('app_stats'),S.pid?rpc('my_rank',{p_id:S.pid,p_mode:lMode,p_week:weekKey(),p_day:today()}):Promise.resolve(null)]);if(tok!==boardTok)return;
+  BOARD=(rows||[]).map(rowToP);STATS=st&&st[0]||null;MYRANK=rk;boardErr=false}catch(e){boardErr=true}
+  renderTop();renderLeague();renderBan()}
+LSTATE='ok';ME=null;OWNER=false;CANW=true;
+setTimeout(()=>{ME=S.pid||null;loadBoard();if(S.pid)pushPlayer()},0);
+setInterval(()=>{if(!document.hidden)loadBoard()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
+S=hydrate(S);
+
+function dayCheck(){if(S.day.d!==today())S.day=Object.assign(blankDay(),{d:today()})}
+function streakNow(){return (S.last===today()||S.last===today(-1))?S.streak:0}
+function credit(n){S.xp+=n;S.hist[today()]=(S.hist[today()]||0)+n;if(S.wk.w!==weekKey())S.wk={w:weekKey(),xp:0};S.wk.xp+=n;const ks=Object.keys(S.hist);if(ks.length>60)ks.sort((a,b)=>dnum(a)-dnum(b)).slice(0,ks.length-60).forEach(k=>delete S.hist[k])}
+function addXP(n){dayCheck();credit(n);S.day.xp+=n;if(S.last!==today()){S.streak=S.last===today(-1)?S.streak+1:1;S.last=today()}checkMissions();checkBadges();save();renderTop()}
+function bump(m,n=1){dayCheck();S.day[m]=(S.day[m]||0)+n;checkMissions();save()}
+const MIS=[['xp','اجمع 60 نقطة',60],['lessons','أكمل درسين',2],['games','العب لعبتين',2],['speak','انطق 5 كلمات أو جمل',5],['review','راجع 15 كلمة',15]];
+function checkMissions(){if(!S.day.bonus&&MIS.every(m=>(S.day[m[0]]||0)>=m[2])){S.day.bonus=1;credit(50);toast('أنجزت كل تحديات اليوم! +50 نقطة')}}
+const learned=()=>Object.keys(S.srs).length;
+const BADGES=[['first','أول درس','أكملت درسك الأول',()=>Object.keys(S.done).length>0],['w50','50 كلمة','تعلمت 50 كلمة',()=>learned()>=50],['w200','200 كلمة','تعلمت 200 كلمة',()=>learned()>=200],['w500','500 كلمة','نصف الألف!',()=>learned()>=500],['w1000','1000 كلمة','تفهم أغلب الكلام اليومي',()=>learned()>=1000],['w5000','5000 كلمة','وصلت إلى القمة',()=>learned()>=5000],['s3','3 أيام','3 أيام متتالية',()=>S.streak>=3],['s7','أسبوع كامل','7 أيام متتالية',()=>S.streak>=7],['s30','شهر من الالتزام','30 يوماً متتالياً',()=>S.streak>=30],['xp1k','1000 نقطة','جمعت 1000 نقطة',()=>S.xp>=1000],['eps','متابع وفيّ','شاهدت كل الحلقات',()=>Object.keys(S.eps).length>=EPS.length],['songs','نجم الغناء','أنهيت كل الأغاني',()=>Object.keys(S.songs).length>=SONGS.length],['talk','محاور جريء','10 رسائل مع المعلم',()=>S.talks>=10],['write','كاتب','5 نصوص مصححة',()=>S.writes>=5]];
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3]()){S.badges[b[0]]=today();toast('وسام جديد: '+b[1])}})}
+const IV=[0,0,1,3,7,16,35];
+function grade(w,ok){if(w.alpha)return;const r=S.srs[w.en]||{b:0,d:''};r.b=ok?Math.min(6,r.b+1):1;r.d=today(IV[r.b]);r.a=w.ar;S.srs[w.en]=r}
+function dueList(){const t=dnum(today());return Object.entries(S.srs).filter(([k,r])=>dnum(r.d)<=t).map(([en,r])=>({en,ar:r.a}))}
+
+/* ---------- audio ---------- */
+let T=null,D=null,SM=null,lineCb=null;
+cap('tts').then(t=>{T=t;if(t&&t.onLine)t.onLine(({id})=>lineCb&&lineCb(id))});
+function voices(){try{return speechSynthesis.getVoices()}catch(e){return []}}
+function fallbackSay(text,o={}){return new Promise(res=>{try{const ss=window.speechSynthesis;if(!ss)return res();ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=o.rate||.9;u.pitch=o.pitch||1;const vs=voices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=()=>res();ss.speak(u)}catch(e){res()}})}
+async function say(text,o={}){if(T){try{await T.speak(text,{language:'en',rate:o.rate||.95,voice:o.voice});return true}catch(e){if(e&&e.code==='not_granted')T=null;else if(e&&(e.code==='viewer_stopped'||e.code==='busy'))return false}}await fallbackSay(text,{rate:o.rate,pitch:o.pitch});return true}
+function hush(){try{T&&T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function webDictation(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let rec=null;const cb={};
+  return {onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+    start(){return new Promise((res,rej)=>{let started=false;try{rec=new R();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      rec.onstart=()=>{started=true;cb.s&&cb.s({state:'listening'});res()};
+      rec.onresult=e=>{let fin='',inter='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else inter+=t}if(fin&&cb.f)cb.f({text:fin});else if(inter&&cb.p)cb.p({text:inter})};
+      rec.onerror=e=>{if(!started)rej({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':'failed'})};
+      rec.onend=()=>{cb.s&&cb.s({state:'idle',reason:'stopped'})};rec.start()}catch(err){rej({code:'failed'})}})},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+let micBuf='',micCb=null,micOn=false;
+Promise.resolve(webDictation()).then(d=>{D=d;if(!d)return;d.onPartial(({text})=>micCb&&micCb.live&&micCb.live((micBuf+' '+text).trim()));d.onFinal(({text})=>{micBuf=(micBuf+' '+text).trim();micCb&&micCb.live&&micCb.live(micBuf)});d.onState(({state})=>{micOn=state==='listening';document.body.classList.toggle('listening',micOn);if(state==='idle'&&micCb){const cb=micCb;micCb=null;cb.done&&cb.done(micBuf)}});document.body.classList.add('has-mic');$('#spAlt').hidden=true});
+function micToggle(cb){if(!D)return;if(micOn){D.stop().catch(()=>{});return}hush();micBuf='';micCb=cb;D.start().catch(e=>{micCb=null;toast(e&&e.code==='not_granted'?'الميكروفون غير مسموح، يمكنك الكتابة بدلاً منه':'تعذّر تشغيل الميكروفون، جرّب مرة أخرى')})}
+SM=true;document.body.classList.add('has-ai');
+async function aiCall(kind,payload){if(!S.pid||!S.psec)throw {code:'noreg'};
+  let r;try{r=await fetch(SBU+'/functions/v1/ai',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({kind,pid:S.pid,psec:S.psec,level:S.stage},payload))})}catch(e){throw {code:'net'}}
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok||!d||typeof d.text!=='string')throw {code:(d&&d.error)||'error'};
+  if(kind==='chat')return {text:d.text};
+  const t=d.text,a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw {code:'parse'};return JSON.parse(t.slice(a,b+1))}
+function aiErr(e,fallback){const c=e&&e.code;return c==='noreg'?'سجّل اسمك في صفحة «المتسابقون» أولاً، ثم استعمل المعلم الذكي مجاناً.':c==='limit'?'وصلت حدّ اليوم من المعلم الذكي. عد غداً وتابع!':(c==='global'||c==='off'||c==='nokey'||c==='upstream')?'المعلم الذكي غير متاح الآن، جرّب لاحقاً.':c==='net'?'لا يوجد اتصال بالإنترنت.':fallback}
+let AC=null;
+function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,784]:[220,175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.12,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.2);o.connect(g).connect(AC.destination);o.start(t+i*.11);o.stop(t+i*.11+.22)})}catch(e){}}
+const norm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function score(target,said){const t=norm(target),pool=norm(said);if(!t.length)return 0;let hit=0;t.forEach(w=>{const i=pool.findIndex(x=>x===w||lev(x,w)<=Math.floor(w.length/4));if(i>-1){hit++;pool.splice(i,1)}});return Math.round(hit/t.length*100)}
+
+let tt=0;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say)}const s=e.target.closest('[data-slow]');if(s){e.preventDefault();say(s.dataset.slow,{rate:.7})}});
+
+/* ---------- index ---------- */
+function allUnits(){return U.concat(S.ai.map(a=>({id:a.id,s:5,t:a.t,ar:a.ar,tip:a.tip,words:a.words})))}
+let IDX={};
+function buildIdx(){IDX={};allUnits().forEach(u=>{if(!u.alpha)u.words.forEach(w=>{IDX[w.en.toLowerCase()]=w.ar})})}
+function stagePool(s){const p=allUnits().filter(u=>u.s===s&&!u.alpha).flatMap(u=>u.words);return p.length>=8?p:U.filter(u=>!u.alpha).flatMap(u=>u.words)}
+function gamePool(){const l=Object.entries(S.srs).map(([en,r])=>({en,ar:r.a}));return l.length>=8?l:U.filter(u=>u.s===1&&!u.alpha).flatMap(u=>u.words)}
+const stepWords=(u,k)=>u.alpha?u.words.slice(k*9,k*9+9):u.words.slice(k*5,k*5+5);
+
+/* ---------- overlay & lesson ---------- */
+const ov=$('#ov'),ob=$('#ob'),opb=$('#opb');
+let gameStop=null;
+function openOv(){ov.hidden=false;document.body.style.overflow='hidden';prog(0);ov.scrollTop=0}
+function closeOv(){if(gameStop){gameStop();gameStop=null}hush();if(micOn&&D)D.stop().catch(()=>{});ov.hidden=true;document.body.style.overflow='';renderAll()}
+$('#ox').onclick=closeOv;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeOv()});
+const prog=p=>{opb.style.width=Math.min(100,p*100)+'%'};
+const PRAISE=['ممتاز!','رائع!','أحسنت!','صح!','بطل!','Great!','Perfect!'];
+let L=null;
+function startLesson(words,{key=null,learn=true,review=false,pool=null}={}){
+  const alpha=!!(words[0]&&words[0].alpha);
+  const P=alpha?ALPHA:(pool||stagePool(S.stage));
+  const types=alpha?['listen','ar2en']:['en2ar','ar2en','listen','spell'];
+  const q=[];
+  words.forEach(w=>{const ts=shuf(types.filter(t=>t!=='spell'||/^[a-zA-Z]{2,10}$/.test(w.en)));q.push({w,t:ts[0]});if(!review)q.push({w,t:ts[1]||ts[0]})});
+  if(D&&!alpha&&!review)pick(words,2).forEach(w=>q.push({w,t:'say'}));
+  L={words,key,P,alpha,review,q:shuf(q),i:0,ok:0,bad:0,missed:new Set(),li:learn?0:-1};
+  openOv();learn?showLearn():showQ();
+}
+function showLearn(){const w=L.words[L.li];const s=w.say||w.en;prog(L.li/(L.words.length+L.q.length));
+  ob.innerHTML=`<p class="lbl">${L.alpha?'حرف جديد':'كلمة جديدة'} ${L.li+1} من ${L.words.length}</p><div class="card big"><button class="spk xl" data-say="${esc(s)}" aria-label="استمع">${IC.spk}</button><div class="huge en">${esc(w.en)}</div><div class="ar">${esc(w.ar)}</div>${w.ex?`<div class="ex"><span class="en">${esc(w.ex.split(' — ')[0])}</span> — ${esc(w.ex.split(' — ')[1])}</div>`:''}<button class="slow" data-slow="${esc(s)}">استمع ببطء</button></div><p class="note" style="text-align:center">قلها بصوت عالٍ مرتين وأنت تنظر إليها.</p><div style="text-align:center"><button class="btn main" id="nx">${L.li<L.words.length-1?'التالي':'لنبدأ التمرين'}</button></div>`;
+  say(s);$('#nx').onclick=()=>{L.li++;if(L.li>=L.words.length){L.li=-1;showQ()}else showLearn()};$('#nx').focus()}
+function optsFor(w,t){const field=t==='en2ar'?'ar':'en';const ds=shuf(L.P.filter(x=>x.en!==w.en&&x.ar!==w.ar&&x[field]!==w[field]));const seen=new Set([w[field]]);const out=[w];for(const d of ds){if(out.length>=4)break;if(!seen.has(d[field])){seen.add(d[field]);out.push(d)}}return shuf(out).map(o=>({v:o[field],en:field==='en'}))}
+function showQ(){
+  if(L.i>=L.q.length)return finishLesson();
+  const {w,t}=L.q[L.i];const s=L.alpha?'The letter '+w.en+'.':(w.say||w.en);
+  prog((L.words.length*(L.li===-1&&!L.review?1:0)+L.i)/(L.words.length*(L.review?0:1)+L.q.length));
+  let h='';
+  if(t==='en2ar')h=`<p class="lbl">ما معنى هذه الكلمة؟</p><div class="qword"><button class="spk" data-say="${esc(w.en)}" aria-label="استمع">${IC.spk}</button><span class="en">${esc(w.en)}</span></div>`;
+  if(t==='ar2en')h=`<p class="lbl">${L.alpha?'أي حرف اسمه':'اختر الكلمة الإنجليزية لـ'}</p><div class="qword"><span class="ar">${esc(w.ar)}</span></div>`;
+  if(t==='listen')h=`<p class="lbl">استمع واختر ما سمعت</p><div class="qword"><button class="spk xl" data-say="${esc(s)}" aria-label="استمع">${IC.spk}</button><button class="slow" data-slow="${esc(s)}">ببطء</button></div>`;
+  if(t==='en2ar'||t==='ar2en'||t==='listen')h+=`<div class="opts">${optsFor(w,t).map(o=>`<button class="opt${o.en?' en':''}" data-v="${esc(o.v)}">${esc(o.v)}</button>`).join('')}</div>`;
+  if(t==='spell'){const ls=shuf((w.en.toLowerCase()+pick('abcdefghijklmnoprstuwy'.split(''),2).join('')).split(''));h=`<p class="lbl">رتّب الحروف لتكتب: <b style="color:var(--ink)">${esc(w.ar)}</b></p><div class="qword"><button class="spk" data-say="${esc(w.en)}" aria-label="استمع">${IC.spk}</button></div><div class="slots en" id="sl">${w.en.split('').map(()=>'<span></span>').join('')}</div><div class="tiles en" id="tl">${ls.map(c=>`<button class="tile" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div style="text-align:center"><button class="btn ghost" id="bk">امسح آخر حرف</button></div>`}
+  if(t==='say')h=`<p class="lbl">انطق هذه الكلمة</p><div class="qword"><button class="spk" data-say="${esc(w.en)}" aria-label="استمع">${IC.spk}</button><span class="en">${esc(w.en)}</span></div><p style="text-align:center">${esc(w.ar)}</p><div style="text-align:center"><button class="micb mic" id="mc">${IC.mic}<span>اضغط وتكلّم</span></button></div><p class="heard" id="hd" style="text-align:center"></p><div style="text-align:center"><button class="btn ghost" id="skip">لا أستطيع التكلم الآن</button></div>`;
+  ob.innerHTML=h+'<div id="fb"></div>';L.lock=false;
+  if(t==='listen')say(s);
+  ob.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const right=t==='en2ar'?w.ar:w.en;const ok=b.dataset.v===right;b.classList.add(ok?'good':'bad');if(!ok)ob.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===right)x.classList.add('good')});if(t!=='en2ar')say(w.en);answer(ok)});
+  if(t==='spell'){const typed=[];const sl=[...$('#sl').children];const upd=()=>sl.forEach((x,i)=>x.textContent=typed[i]?typed[i].dataset.c:'');ob.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(L.lock||typed.length>=w.en.length)return;typed.push(b);b.disabled=true;upd();if(typed.length===w.en.length){const ok=typed.map(x=>x.dataset.c).join('')===w.en.toLowerCase();say(w.en);answer(ok)}});$('#bk').onclick=()=>{if(L.lock)return;const b=typed.pop();if(b)b.disabled=false;upd()}}
+  if(t==='say'){$('#mc').onclick=()=>micToggle({live:x=>$('#hd').textContent=x,done:x=>{if(!x){$('#hd').textContent='لم أسمع شيئاً، جرّب مرة أخرى';return}bump('speak');answer(score(w.en,x)>=60)}});$('#skip').onclick=()=>{L.i++;showQ()}}
+}
+function answer(ok){if(L.lock)return;L.lock=true;const cur=L.q[L.i];const w=cur.w;
+  if(ok){L.ok++;sfx(1)}else{L.bad++;sfx(0);L.missed.add(w.en);if(!cur.re)L.q.push(Object.assign({},cur,{re:1,t:cur.t==='say'?'listen':cur.t}))}
+  $('#fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><div><b>${ok?rnd(PRAISE):'الجواب الصحيح:'}</b> ${ok?'':`<span class="en">${esc(w.en)}</span> = ${esc(w.ar)}<br><small>لا بأس، ستعود هذه الكلمة بعد قليل.</small>`}</div><button class="btn main" id="cont">متابعة</button></div>`;
+  $('#cont').onclick=()=>{L.i++;showQ()};$('#cont').focus()}
+function finishLesson(){
+  L.words.forEach(w=>grade(w,!L.missed.has(w.en)));
+  const stars=L.bad===0?3:L.bad<=2?2:1;
+  if(L.key)S.done[L.key]=Math.max(S.done[L.key]||0,stars);
+  const xp=10+L.ok*2+(stars===3?5:0);
+  if(L.review)bump('review',L.words.length);else bump('lessons');
+  addXP(xp);prog(1);sfx(1);
+  ob.innerHTML=`<div class="done"><div class="stars">${[1,2,3].map(i=>IC.star(i<=stars)).join('')}</div><h2>${stars===3?'مثالي! بلا أي خطأ':stars===2?'أحسنت!':'أنهيت الدرس، وهذا هو المهم'}</h2><p class="big-n">+${xp}</p><p class="note">${L.ok} إجابة صحيحة. ${L.missed.size?'الكلمات الصعبة ستعود في المراجعة.':''}</p><ul class="wl">${L.words.map(w=>`<li><button class="spk" data-say="${esc(w.say||w.en)}" aria-label="استمع">${IC.spk}</button><b class="en">${esc(w.en)}</b><span>${esc(w.ar)}</span></li>`).join('')}</ul><button class="btn main" id="fin">متابعة</button></div>`;
+  $('#fin').onclick=closeOv;L=null}
+
+/* ---------- path ---------- */
+function nodesOf(s){return allUnits().filter(u=>u.s===s).flatMap(u=>[0,1,2].filter(k=>stepWords(u,k).length).map(k=>({u,k,key:u.id+':'+k})))}
+function renderPath(){
+  $('#stages').innerHTML=STAGES.map(([n,name,sub])=>{const ns=nodesOf(n);const d=ns.filter(x=>S.done[x.key]).length;return `<button class="stg" data-stage="${n}" aria-pressed="${S.stage===n}"><b>${n}. ${name}</b><small>${sub}</small><div class="pb"><i style="width:${ns.length?d/ns.length*100:0}%"></i></div></button>`}).join('');
+  const st=STAGES[S.stage-1];$('#sgName').textContent='المرحلة '+st[0]+': '+st[1];
+  const ns=nodesOf(S.stage);const wc=allUnits().filter(u=>u.s===S.stage&&!u.alpha).reduce((a,u)=>a+u.words.length,0);
+  $('#sgSub').textContent=S.stage===5?`${S.ai.length} درساً ذكياً حتى الآن، ${wc} كلمة. اصنع المزيد من الأسفل.`:`${wc} كلمة في ${ns.length} خطوة. إذا كنت تعرف الأساسيات اختر المرحلة التي تناسبك.`;
+  let cur=ns.findIndex(x=>!S.done[x.key]);
+  let gi=0;
+  $('#units').innerHTML=allUnits().filter(u=>u.s===S.stage).map(u=>{
+    const steps=[0,1,2].filter(k=>stepWords(u,k).length).map(k=>{const key=u.id+':'+k;const i=ns.findIndex(x=>x.key===key);const st=S.done[key]?'done':i===cur?'cur':(i===0||S.done[ns[i-1]&&ns[i-1].key])?'open':'lock';const x=Math.round(Math.sin(gi++*1.3)*48);
+      const inner=st==='done'?`<span class="st">${[1,2,3].map(j=>IC.star(j<=S.done[key])).join('')}</span>`:st==='lock'?IC.lock:(k+1);
+      return `<button class="node ${st}" data-node="${esc(key)}" style="--x:${x}px" aria-label="${esc(u.ar)} الخطوة ${k+1}">${st==='cur'?'<span class="go">ابدأ هنا</span>':''}${inner}</button>`}).join('');
+    return `<div class="unit"><div class="uh"><div><b class="en">${esc(u.t)}</b><span>${esc(u.ar)}</span></div>${u.tip?`<button class="tipb" data-tip="${esc(u.id)}">قاعدة</button>`:''}</div><div class="tipbox" id="tip-${esc(u.id)}" hidden>${esc(u.tip||'')}</div><div class="trail">${steps}</div></div>`}).join('')||'<p class="note">لا توجد دروس هنا بعد. اصنع أول درس ذكي من الأسفل.</p>';
+  $('#aiGen').hidden=S.stage!==5;$('#contBtn').hidden=cur<0;
+}
+$('#stages').onclick=e=>{const b=e.target.closest('[data-stage]');if(!b)return;S.stage=+b.dataset.stage;save();renderPath()};
+$('#units').onclick=e=>{const t=e.target.closest('[data-tip]');if(t){const el=$('#tip-'+CSS.escape(t.dataset.tip));el.hidden=!el.hidden;return}
+  const b=e.target.closest('[data-node]');if(!b)return;if(b.classList.contains('lock')){toast('أكمل الخطوة السابقة أولاً');return}
+  const [id,k]=b.dataset.node.split(':');const u=allUnits().find(x=>x.id===id);startLesson(stepWords(u,+k),{key:b.dataset.node,pool:u.s===5?u.words.concat(stagePool(4)):null})};
+$('#contBtn').onclick=()=>{const b=document.querySelector('.node.cur');if(b)b.click()};
+
+/* ---------- AI word factory ---------- */
+let aiTopic='';
+$('#aiTopics').innerHTML=AITOPICS.map(t=>`<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+$('#aiTopics').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('#aiTopic').value=b.dataset.t};
+$('#aiGo').onclick=async()=>{if(!SM)return;const topic=$('#aiTopic').value.trim()||rnd(AITOPICS);const lvl=$('#aiLvl').value;const known=Object.keys(IDX).concat(Object.keys(S.srs)).slice(0,1500);
+  $('#aiGo').disabled=true;$('#aiMsg').textContent='المعلم يحضّر درسك...';
+  try{const v=await aiCall('words',{topic,cefr:lvl,known:known.slice(-400)});
+    const ws=(v&&Array.isArray(v.words)?v.words:[]).filter(w=>w&&typeof w.en==='string'&&typeof w.ar==='string'&&w.en.length<40&&w.ar.length<60&&!IDX[w.en.toLowerCase()]).slice(0,15).map(w=>({en:w.en.trim(),ar:w.ar.trim()}));
+    if(ws.length<5)throw 0;
+    S.ai.push({id:'ai'+Date.now(),t:String(v.title||topic).slice(0,40),ar:String(v.ar||topic).slice(0,40),tip:String(v.tip||'').slice(0,240),words:ws});save();buildIdx();renderPath();$('#aiMsg').textContent='جاهز! درس جديد من '+ws.length+' كلمة في الأعلى.';$('#aiTopic').value=''}
+  catch(e){$('#aiMsg').textContent=aiErr(e,'لم ينجح هذه المرة، جرّب موضوعاً آخر.')}
+  $('#aiGo').disabled=false};
+
+/* ---------- review ---------- */
+function renderReview(){const d=dueList();$('#dueN').textContent=d.length;$('#revGo').disabled=!d.length;$('#revGo').textContent=d.length?'ابدأ المراجعة':'لا شيء مستحق الآن، أحسنت';
+  const c=[0,0,0,0,0,0];Object.values(S.srs).forEach(r=>c[Math.max(0,Math.min(5,r.b-1))]++);const mx=Math.max(1,...c);const nm=['جديدة','1','2','3','4','محفوظة'];
+  $('#boxes').innerHTML=c.map((n,i)=>`<div style="height:${n/mx*100}%;opacity:${.35+i*.13}" title="${n}"><span>${nm[i]}</span></div>`).join('');
+  $('#mastered').textContent=`${learned()} كلمة في ذاكرتك، منها ${Object.values(S.srs).filter(r=>r.b>=5).length} محفوظة جيداً.`;renderDict()}
+function renderDict(){const q=$('#dSearch').value.trim().toLowerCase();const items=Object.entries(S.srs).filter(([en,r])=>!q||en.toLowerCase().includes(q)||String(r.a).includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#dict').innerHTML=items.length?items.slice(0,400).map(([en,r])=>`<li><button class="spk" data-say="${esc(en)}" aria-label="استمع">${IC.spk}</button><b class="en">${esc(en)}</b><span class="a">${esc(r.a)}</span><span class="dots">${[1,2,3,4,5].map(i=>`<i class="${r.b>i?'on':''}"></i>`).join('')}</span></li>`).join(''):'<li class="note">ابدأ أول درس في الرحلة وستظهر كلماتك هنا.</li>'}
+$('#dSearch').oninput=renderDict;
+$('#revGo').onclick=()=>{const d=shuf(dueList()).slice(0,15);if(d.length)startLesson(d,{learn:false,review:true,pool:gamePool().concat(stagePool(1))})};
+
+/* ---------- games ---------- */
+const GAMES=[['rain','مطر الكلمات','الكلمات تسقط من السماء. التقط الكلمة الصحيحة قبل أن تصل للأرض.','#2850E0'],['mem','لعبة الذاكرة','اقلب البطاقات وطابق كل كلمة إنجليزية بمعناها.','#E0431F'],['bee','ملك الإملاء','تسمع الكلمة فتكتبها. للسمع والكتابة.','#178A4E'],['build','ابنِ الجملة','رتّب الكلمات لتصنع جملة إنجليزية صحيحة.','#B5338A'],['blitz','60 ثانية','صح أم خطأ؟ أجب بأسرع ما يمكن.','#1D1B26']];
+function renderGames(){$('#ggrid').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g[0]}" style="background:${g[3]}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/></svg><small>${S.best[g[0]]?'أفضل نتيجة '+S.best[g[0]]:'جديدة'}</small><div><b>${g[1]}</b><p>${g[2]}</p></div></button>`).join('')}
+$('#ggrid').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;({rain:gRain,mem:gMem,bee:gBee,build:gBuild,blitz:gBlitz})[b.dataset.g]()};
+function endGame(id,sc,xp,msg){if(gameStop){gameStop();gameStop=null}S.best[id]=Math.max(S.best[id]||0,sc);bump('games');addXP(xp);prog(1);
+  ob.innerHTML=`<div class="done"><div class="stars">${IC.star(1)}</div><h2>${esc(msg)}</h2><p class="big-n">+${xp}</p><p class="note">النتيجة ${sc} — أفضل نتيجة لك ${S.best[id]}</p><div class="row" style="justify-content:center"><button class="btn main" id="again">العب مرة أخرى</button><button class="btn" id="fin">رجوع</button></div></div>`;
+  $('#fin').onclick=closeOv;$('#again').onclick=()=>({rain:gRain,mem:gMem,bee:gBee,build:gBuild,blitz:gBlitz})[id]()}
+function gRain(){openOv();const P=gamePool();let sc=0,lives=3,speed=38,items=[],target=null,alive=true,raf=0,last=performance.now(),sp=0;
+  ob.innerHTML=`<div class="ghead"><span>النقاط <b id="gs">0</b></span><span>المحاولات <b id="gl">3</b></span></div><p class="lbl" style="text-align:center">اضغط الكلمة الإنجليزية التي تعني:</p><div class="target" id="gt"></div><div class="rain" id="rn"></div>`;
+  const rn=$('#rn');
+  const spawn=w=>{const el=document.createElement('button');el.className='drop en';el.textContent=w.en;rn.appendChild(el);el.style.left=Math.random()*Math.max(4,rn.clientWidth-el.offsetWidth-8)+'px';const it={w,el,y:-50};el.onclick=()=>hit(it);items.push(it)};
+  const newT=()=>{let w;do{w=rnd(P)}while(target&&w.en===target.en&&P.length>1);target=w;$('#gt').textContent=w.ar;spawn(w)};
+  const hit=it=>{if(!alive)return;if(it.w.en===target.en){sc+=10;speed+=4;sfx(1);say(it.w.en);it.el.remove();items=items.filter(x=>x!==it);$('#gs').textContent=sc;newT()}else{sfx(0);it.el.classList.add('no')}};
+  const loop=t=>{if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;sp+=dt;if(sp>1.2){sp=0;let w=rnd(P);if(w.en!==target.en)spawn(w)}
+    const H=rn.clientHeight;let lost=false;items=items.filter(it=>{it.y+=speed*dt;it.el.style.transform=`translateY(${it.y}px)`;if(it.y>H){it.el.remove();if(it.w.en===target.en)lost=true;return false}return true});
+    if(lost){lives--;sfx(0);$('#gl').textContent=lives;if(lives<=0){alive=false;return endGame('rain',sc,Math.max(5,Math.round(sc/5)),sc>=100?'يا لك من صياد كلمات!':'انتهت المحاولات')}newT()}
+    raf=requestAnimationFrame(loop)};
+  gameStop=()=>{alive=false;cancelAnimationFrame(raf)};newT();raf=requestAnimationFrame(loop)}
+function gMem(){openOv();const ws=pick(gamePool(),6);let cards=shuf(ws.flatMap((w,i)=>[{i,txt:w.en,en:1},{i,txt:w.ar}]));let open=[],found=0,moves=0,busy=false;
+  ob.innerHTML=`<div class="ghead"><span>طابق الكلمة بمعناها</span><span>المحاولات <b id="mv">0</b></span></div><div class="mem" id="mem">${cards.map((c,k)=>`<button class="mc${c.en?' en':''}" data-k="${k}">${esc(c.txt)}</button>`).join('')}</div>`;
+  $('#mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||busy||b.classList.contains('show')||b.classList.contains('ok'))return;const c=cards[b.dataset.k];b.classList.add('show');if(c.en)say(c.txt);open.push([b,c]);
+    if(open.length===2){moves++;$('#mv').textContent=moves;const [[b1,c1],[b2,c2]]=open;open=[];if(c1.i===c2.i){sfx(1);b1.classList.add('ok');b2.classList.add('ok');found++;prog(found/6);if(found===6)setTimeout(()=>endGame('mem',Math.max(1,20-moves),15,moves<=8?'ذاكرة حديدية!':'أحسنت!'),600)}else{busy=true;setTimeout(()=>{b1.classList.remove('show');b2.classList.remove('show');busy=false},900)}}}}
+function gBee(){openOv();const ws=pick(gamePool().filter(w=>/^[a-zA-Z ]{2,14}$/.test(w.en)),8);let i=0,sc=0;
+  const show=()=>{if(i>=ws.length)return endGame('bee',sc,sc*3+5,sc>=6?'ملك الإملاء!':'تمرين رائع');const w=ws[i];prog(i/ws.length);
+    ob.innerHTML=`<div class="ghead"><span>الكلمة ${i+1} من ${ws.length}</span><span>صح <b>${sc}</b></span></div><div class="qword"><button class="spk xl" data-say="${esc(w.en)}" aria-label="استمع">${IC.spk}</button><button class="slow" data-slow="${esc(w.en)}">ببطء</button></div><p style="text-align:center">المعنى: <b>${esc(w.ar)}</b></p><input class="inp en" id="bi" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:24px;text-align:center"><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="hint">تلميح</button><button class="btn main" id="chk">تحقق</button></div><div id="fb"></div>`;
+    say(w.en);const bi=$('#bi');bi.focus();let h=0;$('#hint').onclick=()=>{h=Math.min(w.en.length,h+1);bi.value=w.en.slice(0,h);bi.focus()};
+    const chk=()=>{const ok=bi.value.trim().toLowerCase()===w.en.toLowerCase();if(ok){sc++;sfx(1)}else sfx(0);if(!ok)grade(w,false);$('#fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><div><b>${ok?rnd(PRAISE):'الصحيح:'}</b> <span class="en">${esc(w.en)}</span></div><button class="btn main" id="cont">متابعة</button></div>`;$('#cont').onclick=()=>{i++;show()};$('#cont').focus()};
+    $('#chk').onclick=chk;bi.onkeydown=e=>{if(e.key==='Enter'&&!$('#cont'))chk()}};show()}
+function gBuild(){openOv();const lv=S.stage<=2?1:S.stage===3?2:3;const ss=pick(SENT.filter(s=>s[0]<=lv),6);let i=0,sc=0;
+  const show=()=>{if(i>=ss.length)return endGame('build',sc,sc*4+5,sc===ss.length?'جمل كاملة بلا خطأ!':'أحسنت البناء');const s=ss[i];prog(i/ss.length);const words=s[1].split(' ');let placed=[];
+    ob.innerHTML=`<div class="ghead"><span>الجملة ${i+1} من ${ss.length}</span><span>صح <b>${sc}</b></span></div><p class="lbl">ترجم إلى الإنجليزية:</p><p class="sent">${esc(s[2])}</p><div class="tiles en" id="ans" style="min-height:64px;border-bottom:3px solid var(--line);padding:8px 0;justify-content:flex-start"></div><div class="tiles en" id="bank">${shuf(words.map((w,k)=>({w,k}))).map(o=>`<button class="tile" style="width:auto;padding:0 12px" data-k="${o.k}">${esc(o.w)}</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn main" id="chk">تحقق</button></div><div id="fb"></div>`;
+    const draw=()=>{$('#ans').innerHTML=placed.map((k,j)=>`<button class="tile" style="width:auto;padding:0 12px" data-j="${j}">${esc(words[k])}</button>`).join('');ob.querySelectorAll('#bank .tile').forEach(b=>b.disabled=placed.includes(+b.dataset.k))};
+    $('#bank').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;placed.push(+b.dataset.k);draw()};
+    $('#ans').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;placed.splice(+b.dataset.j,1);draw()};
+    $('#chk').onclick=()=>{if($('#cont'))return;const ok=placed.map(k=>words[k]).join(' ')===s[1];if(ok){sc++;sfx(1)}else sfx(0);say(s[1]);$('#fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><div><b>${ok?rnd(PRAISE):'الصحيح:'}</b> <span class="en">${esc(s[1])}</span></div><button class="btn main" id="cont">متابعة</button></div>`;$('#cont').onclick=()=>{i++;show()}}};show()}
+function gBlitz(){openOv();const P=gamePool();let sc=0,left=60,cur=null,tm=0,alive=true;
+  ob.innerHTML=`<div class="ghead"><span>صح أم خطأ؟</span><span>النقاط <b id="bs">0</b></span></div><div class="timer"><i id="ti"></i></div><div class="card big"><div class="huge en" id="be" style="font-size:clamp(32px,6vw,48px)"></div><div class="ar" id="ba"></div></div><div class="tf"><button class="btn" id="bF" style="background:var(--rs);color:var(--r)">خطأ ✕</button><button class="btn" id="bT" style="background:var(--gs);color:var(--g)">صح ✓</button></div>`;
+  const next=()=>{const w=rnd(P);const truth=Math.random()<.5;let a=w.ar;if(!truth){let o;do{o=rnd(P)}while(o.ar===w.ar&&P.length>1);a=o.ar}cur={truth:a===w.ar};$('#be').textContent=w.en;$('#ba').textContent=a};
+  const ans=v=>{if(!alive)return;if(v===cur.truth){sc++;sfx(1)}else{sfx(0);left=Math.max(0,left-3)}$('#bs').textContent=sc;next()};
+  $('#bT').onclick=()=>ans(true);$('#bF').onclick=()=>ans(false);
+  tm=setInterval(()=>{left-=.25;$('#ti').style.width=left/60*100+'%';prog(1-left/60);if(left<=0){alive=false;clearInterval(tm);endGame('blitz',sc,Math.round(sc/2)+5,sc>=25?'سرعة البرق!':'انتهى الوقت')}},250);
+  gameStop=()=>{alive=false;clearInterval(tm)};next()}
+
+/* ---------- series & songs ---------- */
+function renderSeries(){$('#eps').innerHTML=EPS.map((e,i)=>`<button class="ep" data-ep="${i}"><div class="poster en" style="background:${e.c}">Episode ${i+1}<br>${esc(e.t)}</div><div class="meta"><span class="tag">${e.lv}</span>${S.eps[i]?'<span class="tag ok">شاهدتها</span>':''}<p>${esc(e.ar)} — ${e.l.length} جمل</p></div></button>`).join('');
+  $('#songs').innerHTML=SONGS.map((s,i)=>`<button class="ep" data-song="${i}"><div class="poster en" style="background:${s.c}">${esc(s.t)}</div><div class="meta"><span class="tag">${s.lv}</span>${S.songs[i]?'<span class="tag ok">أتقنتها</span>':''}<p>${esc(s.ar)}</p></div></button>`).join('')}
+$('#eps').onclick=e=>{const b=e.target.closest('[data-ep]');if(b)openEp(+b.dataset.ep)};
+$('#songs').onclick=e=>{const b=e.target.closest('[data-song]');if(b)openSong(+b.dataset.song)};
+const wordsHtml=t=>t.split(/(\s+)/).map(p=>/\S/.test(p)?`<span class="w" data-w="${esc(p)}">${esc(p)}</span>`:p).join('');
+function lookup(raw){const k=raw.toLowerCase().replace(/[^a-z']/g,'');const k2=k.replace(/'s$/,'');const cands=[k,k2,k.replace(/s$/,''),k.replace(/es$/,''),k.replace(/ed$/,''),k.replace(/d$/,''),k.replace(/ing$/,''),k.replace(/ing$/,'e')];for(const c of cands)if(c&&IDX[c])return [c,IDX[c]];return [k,null]}
+let popT=0;
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;const [k,ar]=lookup(w.dataset.w);const p=$('#pop');p.innerHTML=`<button class="spk" data-say="${esc(k)}" aria-label="استمع">${IC.spk}</button><b class="en">${esc(k)}</b><span>${ar?esc(ar):'ليست في قاموسك بعد'}</span>`;p.hidden=false;say(k);clearTimeout(popT);popT=setTimeout(()=>p.hidden=true,4000)});
+let playTok=0;
+async function playLines(lines,onLine,rate=.95){const tok=++playTok;
+  if(T){lineCb=id=>{if(tok===playTok)onLine(+String(id).slice(1))};try{await T.speak(lines.map((l,i)=>({text:l.text,voice:l.voice,id:'l'+i,language:'en',rate})));}catch(e){if(e&&e.code==='not_granted')T=null;else{lineCb=null;return}}lineCb=null;if(T)return}
+  for(let i=0;i<lines.length;i++){if(tok!==playTok)return;onLine(i);await fallbackSay(lines[i].text,{rate:rate*.95,pitch:lines[i].pitch})}}
+function openEp(n){const e=EPS[n];openOv();hush();
+  ob.innerHTML=`<span class="tag">${e.lv}</span><h2 class="en">Episode ${n+1}: ${esc(e.t)}</h2><p class="note">${esc(e.ar)}. اضغط أي كلمة لترى معناها، أو أي سطر لتسمعه وحده.</p><div class="row"><button class="btn main" id="pl">${IC.play} شغّل الحلقة</button><button class="btn ghost" id="st">إيقاف</button><button class="btn ghost" id="tr">إخفاء الترجمة</button></div><div class="stage" id="stg">${e.l.map((l,i)=>{const c=CH[l[0]];return `<div class="line" data-li="${i}"><div class="av" style="background:${c[1]}">${esc(c[0][0])}</div><div><div class="who">${esc(c[0])}</div><div class="e">${wordsHtml(l[1])}</div><div class="t">${esc(l[2])}</div></div></div>`}).join('')}</div><div style="text-align:center"><button class="btn main" id="qz">أسئلة الحلقة</button></div>`;
+  const hl=i=>{ob.querySelectorAll('.line').forEach((x,j)=>x.classList.toggle('now',j===i));const el=ob.querySelector(`.line[data-li="${i}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});prog((i+1)/e.l.length*.7)};
+  const L2=e.l.map(l=>({text:l[1],voice:CH[l[0]][2],pitch:CH[l[0]][3]}));
+  $('#pl').onclick=()=>playLines(L2,hl);$('#st').onclick=()=>{playTok++;hush()};
+  $('#tr').onclick=()=>{$('#stg').classList.toggle('hideAr');$('#tr').textContent=$('#stg').classList.contains('hideAr')?'أظهر الترجمة':'إخفاء الترجمة'};
+  $('#stg').onclick=ev=>{if(ev.target.closest('.w'))return;const l=ev.target.closest('.line');if(!l)return;const i=+l.dataset.li;playTok++;hl(i);say(L2[i].text,{voice:L2[i].voice,pitch:L2[i].pitch})};
+  $('#qz').onclick=()=>{playTok++;hush();epQuiz(n,0,0)}}
+function epQuiz(n,i,sc){const e=EPS[n];if(i>=e.q.length){const first=!S.eps[n];S.eps[n]=1;const xp=first?30:10;addXP(xp);checkBadges();save();prog(1);
+    ob.innerHTML=`<div class="done"><div class="stars">${[1,2,3].map(j=>IC.star(j<=sc)).join('')}</div><h2>${sc}/${e.q.length} إجابات صحيحة</h2><p class="big-n">+${xp}</p>${n<EPS.length-1?`<p class="note">ماذا سيحدث بعد ذلك؟ تابع الحلقة القادمة.</p><button class="btn main" id="nxe">الحلقة ${n+2}</button>`:'<p class="note">أنهيت الموسم الأول! حلقات جديدة قادمة.</p>'} <button class="btn" id="fin">رجوع</button></div>`;
+    $('#fin').onclick=closeOv;if($('#nxe'))$('#nxe').onclick=()=>openEp(n+1);return}
+  const [q,qa,opts]=e.q[i];prog(.7+i/e.q.length*.3);
+  ob.innerHTML=`<p class="lbl">سؤال ${i+1} من ${e.q.length}</p><div class="qword" style="font-size:clamp(24px,4vw,32px)"><button class="spk" data-say="${esc(q)}" aria-label="استمع">${IC.spk}</button><span class="en">${esc(q)}</span></div><p style="text-align:center" class="note">${esc(qa)}</p><div class="opts" style="grid-template-columns:minmax(0,1fr)">${shuf(opts).map(o=>`<button class="opt en" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+  say(q);let done=false;ob.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.v===opts[0];b.classList.add(ok?'good':'bad');ob.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===opts[0])x.classList.add('good')});sfx(ok);$('#fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><b>${ok?rnd(PRAISE):'الجواب: '+esc(opts[0])}</b><button class="btn main" id="cont">متابعة</button></div>`;$('#cont').onclick=()=>epQuiz(n,i+1,sc+(ok?1:0))})}
+function openSong(n){const s=SONGS[n];openOv();hush();let mode='listen';
+  const render=()=>{ob.innerHTML=`<span class="tag">${s.lv}</span><h2 class="en">${esc(s.t)}</h2><p class="note">${esc(s.ar)}. أغنية أصلية: استمع مرتين ورددها مع الصوت، ثم جرّب التحدي.</p><div class="row"><button class="btn main" id="pl">${IC.play} استمع</button><button class="btn ghost" id="st">إيقاف</button><button class="btn" id="md">${mode==='listen'?'تحدي: املأ الفراغ':'رجوع للكلمات'}</button></div><div class="lyr" id="ly">${s.l.map((l,i)=>`<div data-li="${i}"><div class="e">${mode==='listen'?wordsHtml(l[0]):esc(l[0]).replace(new RegExp('\\b'+l[2]+'\\b'),`<input data-a="${esc(l[2])}" aria-label="الكلمة الناقصة" autocomplete="off" autocapitalize="off">`)}</div><div class="t note">${esc(l[1])}</div></div>`).join('')}</div>${mode==='fill'?'<div style="text-align:center"><button class="btn main" id="ck">تحقق</button><p id="sr"></p></div>':''}`;
+    const hl=i=>{ob.querySelectorAll('#ly>div').forEach((x,j)=>x.classList.toggle('now',j===i));prog((i+1)/s.l.length)};
+    $('#pl').onclick=()=>playLines(s.l.map(l=>({text:l[0]})),hl,.85);$('#st').onclick=()=>{playTok++;hush()};
+    $('#md').onclick=()=>{playTok++;hush();mode=mode==='listen'?'fill':'listen';render()};
+    if(mode==='fill')$('#ck').onclick=()=>{let ok=0;const ins=[...ob.querySelectorAll('#ly input')];ins.forEach(x=>{const g=x.value.trim().toLowerCase()===x.dataset.a.toLowerCase();x.classList.toggle('ok',g);x.classList.toggle('no',!g);if(g)ok++});sfx(ok===ins.length);
+      if(ok===ins.length){const first=!S.songs[n];S.songs[n]=1;addXP(first?25:8);$('#sr').textContent='مثالي! حفظت الأغنية. +'+(first?25:8)}else $('#sr').textContent=`${ok} من ${ins.length}. استمع مرة أخرى وجرّب.`}};
+  render()}
+
+/* ---------- speak ---------- */
+let spLevel=1,spCur=null;
+$('#spLv').innerHTML=[[1,'مبتدئ'],[2,'متوسط'],[3,'متقدم']].map(([n,t])=>`<button class="chip" data-l="${n}" aria-pressed="${n===1}">${t}</button>`).join('');
+$('#spLv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;spLevel=+b.dataset.l;$('#spLv').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));spNext()};
+function spNext(){const c=SENT.filter(s=>s[0]===spLevel&&s!==spCur);spCur=rnd(c);$('#spEn').textContent=spCur[1];$('#spAr').textContent=spCur[2];$('#spHeard').textContent='';$('#spBar').style.width='0';$('#spRes').textContent=''}
+$('#spSay').innerHTML=IC.spk;$('#spSay').onclick=()=>say(spCur[1]);$('#spSlow').onclick=()=>say(spCur[1],{rate:.7});$('#spNext').onclick=spNext;
+$('#spMic').innerHTML=IC.mic+'<span>اضغط وكرّر</span>';
+$('#spMic').onclick=()=>micToggle({live:x=>$('#spHeard').textContent=x,done:x=>{if(!x){$('#spRes').textContent='لم أسمع شيئاً. اقترب من الميكروفون وجرّب.';return}const sc=score(spCur[1],x);$('#spBar').style.width=sc+'%';$('#spBar').style.background=sc>=80?'var(--g)':sc>=50?'var(--y)':'var(--r)';$('#spRes').textContent=sc>=80?`ممتاز! ${sc}% — نطقك واضح.`:sc>=50?`جيد، ${sc}%. استمع ببطء وركّز على الكلمات الناقصة.`:`${sc}%. استمع مرة أخرى ثم كرّر كلمة كلمة.`;sfx(sc>=60);bump('speak');if(sc>=60)addXP(4)}});
+$('#spSelf').onclick=()=>{bump('speak');addXP(2);toast('رائع! استمر');spNext()};
+spNext();
+let scen=SCEN[0],convo=[];
+$('#scen').innerHTML=SCEN.map(s=>`<button class="chip" data-s="${s[0]}">${s[1]}</button>`).join('');
+$('#scen').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;scen=SCEN.find(s=>s[0]===b.dataset.s);$('#scen').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));convo=[];$('#chat').innerHTML='';chatTurn(null)};
+function chatSys(){return `${scen[2]}\nThe learner is an Arabic (Iraqi) speaker learning English, level: ${LV[S.stage]}. Use simple words for this level. Keep each reply to 1 or 2 short sentences and end with a question to keep the conversation going.\nReply in EXACTLY this format:\nEN: <your reply in English>\nAR: <Arabic translation of your reply>\nFIX: <if the learner's last message had a grammar or word mistake: the corrected English sentence, then a very short explanation in Arabic. Otherwise write: none>`}
+function addMsg(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('#chat').appendChild(d);$('#chat').scrollTop=1e6;return d}
+async function chatTurn(text){if(!SM)return;if(text){convo.push({role:'user',content:text});addMsg('me',esc(text));S.talks++;bump('speak');addXP(3)}
+  const msgs=[{role:'user',content:chatSys()+'\nStart the conversation now with a greeting.'}].concat(convo.length?[{role:'assistant',content:'EN: Hello!\nAR: مرحباً!\nFIX: none'}].concat(convo):[]);
+  const box=addMsg('ai','<span class="note">يكتب...</span>');$('#chSend').disabled=true;
+  try{const r=await aiCall('chat',{scen:scen[0],history:convo});const raw=r.text||'';const g=k=>{const m=raw.match(new RegExp(k+':\\s*([\\s\\S]*?)(?=\\n(?:EN|AR|FIX):|$)'));return m?m[1].trim():''};
+    const en=g('EN')||raw.trim(),ar=g('AR'),fix=g('FIX');convo.push({role:'assistant',content:raw});
+    box.innerHTML=`<div class="e"><button class="spk" data-say="${esc(en)}" aria-label="استمع">${IC.spk}</button><span>${wordsHtml(en)}</span></div>${ar?`<div class="t">${esc(ar)}</div>`:''}${fix&&!/^none\.?$/i.test(fix)?`<div class="fix"><b>تصحيح:</b> ${esc(fix)}</div>`:''}`;say(en)}
+  catch(e){box.innerHTML='<span class="note"></span>';box.firstChild.textContent=aiErr(e,'تعذّر الرد الآن، جرّب مرة أخرى.');if(text)convo.pop()}
+  $('#chSend').disabled=false}
+$('#chSend').onclick=()=>{const t=$('#chIn').value.trim();if(!t)return;if(!convo.length&&!$('#chat').children.length){convo=[]}$('#chIn').value='';chatTurn(t)};
+$('#chIn').onkeydown=e=>{if(e.key==='Enter')$('#chSend').click()};
+$('#chMic').innerHTML=IC.mic;$('#chMic').onclick=()=>micToggle({live:x=>$('#chIn').value=x,done:x=>{$('#chIn').value=x}});
+
+/* ---------- write ---------- */
+let dc=null;
+function dcNext(){dc=rnd(SENT.filter(s=>s[0]<=(S.stage<=2?1:S.stage===3?2:3)));$('#dcIn').value='';$('#dcRes').textContent='';$('#dcAr').textContent='';}
+$('#dcSay').innerHTML=IC.spk;$('#dcSay').onclick=()=>say(dc[1]);$('#dcSlow').onclick=()=>say(dc[1],{rate:.7});$('#dcNext').onclick=()=>{dcNext();say(dc[1])};
+$('#dcCheck').onclick=()=>{const v=$('#dcIn').value.trim();if(!v){$('#dcRes').textContent='استمع أولاً ثم اكتب ما سمعت.';return}const sc=score(dc[1],v);const exact=norm(v).join(' ')===norm(dc[1]).join(' ');$('#dcRes').innerHTML=`<b style="color:${exact?'var(--g)':'var(--r)'}">${exact?'صحيح تماماً!':sc+'% من الكلمات صحيحة'}</b><br>الجملة: <span class="en">${esc(dc[1])}</span><br><span class="note">${esc(dc[2])}</span>`;$('#dcAr').textContent='';sfx(exact);if(exact)addXP(4)};
+$('#dcIn').onkeydown=e=>{if(e.key==='Enter')$('#dcCheck').click()};
+dcNext();
+let wp=null;
+function wpNext(){const lv=S.stage<=2?1:S.stage===3?2:3;wp=rnd(WPROMPTS.filter(p=>p[0]===lv&&p!==wp));$('#wrAr').textContent=wp[2];$('#wrEn').textContent=wp[1];$('#wrOut').innerHTML=''}
+$('#wrNew').onclick=wpNext;wpNext();
+$('#wrGo').onclick=async()=>{const text=$('#wrIn').value.trim();if(text.length<8){toast('اكتب جملة أو جملتين على الأقل');return}if(!SM)return;$('#wrGo').disabled=true;$('#wrOut').innerHTML='<p class="note">المعلم يقرأ ما كتبت...</p>';
+  try{const v=await aiCall('write',{task:wp[1],text:text.slice(0,2000)});
+    const sc=Math.max(0,Math.min(10,parseInt(v&&v.score)||0));const tips=(v&&Array.isArray(v.tips)?v.tips:[]).slice(0,4);
+    $('#wrOut').innerHTML=`<div class="scorebar"><i style="width:${sc*10}%;background:${sc>=7?'var(--g)':sc>=4?'var(--y)':'var(--r)'}"></i></div><p><b>${sc}/10</b> — ${esc(v&&v.praise)}</p><p class="lbl">النص مصححاً</p><p class="en" style="text-align:left">${esc(v&&v.corrected)}</p>${tips.length?`<p class="lbl">ملاحظات</p><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p class="lbl">نسخة أقوى</p><p class="en" style="text-align:left">${esc(v&&v.better)} <button class="spk" data-say="${esc(v&&v.better)}" aria-label="استمع">${IC.spk}</button></p>`;
+    S.writes++;addXP(10+sc)}
+  catch(e){$('#wrOut').innerHTML='<p class="note"></p>';$('#wrOut').firstChild.textContent=aiErr(e,'تعذّر التصحيح الآن، جرّب مرة أخرى.')}
+  $('#wrGo').disabled=false};
+
+/* ---------- goals ---------- */
+function renderGoals(){dayCheck();$('#mis').innerHTML=MIS.map(([k,t,g])=>{const v=Math.min(g,S.day[k]||0);return `<li><span>${t}</span><b>${v} / ${g}</b><div class="scorebar"><i style="width:${v/g*100}%;background:${v>=g?'var(--g)':'var(--o)'}"></i></div></li>`}).join('')+(S.day.bonus?'<li><b style="color:var(--g)">أنجزت كل تحديات اليوم. +50</b></li>':'');
+  $('#badges').innerHTML=BADGES.map(b=>`<div class="bdg${S.badges[b[0]]?'':' off'}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15" fill="#FFC531" stroke="#D99A00" stroke-width="2"/><path d="M16 32l-4 12 8-4 4 6 3-13M32 32l4 12-8-4" fill="#FF5A36"/><path d="M24 12l2.4 5 5.3.6-4 3.6 1.1 5.3L24 23.8l-4.8 2.7 1.1-5.3-4-3.6 5.3-.6z" fill="#fff"/></svg><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}
+$('#rst').onclick=()=>$('#rstC').hidden=false;$('#rstN').onclick=()=>$('#rstC').hidden=true;
+$('#rstY').onclick=()=>{const keep={name:S.name,color:S.color,joined:S.joined,pid:S.pid,psec:S.psec};S=Object.assign(blank(),keep);save();$('#rstC').hidden=true;buildIdx();renderAll();toast('بدأت من جديد. بالتوفيق!')};
+
+/* ---------- league views ---------- */
+const canJoin=()=>true;
+function scoreOf(p,m){if(m==='all')return p.xp||0;if(m==='wk')return p.wk&&p.wk.w===weekKey()?p.wk.xp||0:0;return p.td&&p.td.d===today()?p.td.xp||0:0}
+function ranked(m){ME=S.pid||null;const meP=S.name&&ME?Object.assign({},playerBody(),{id:ME}):null;let list=BOARD.filter(p=>p.id!==ME);if(meP)list.push(meP);let out=list.map(p=>({p,s:scoreOf(p,m)})).filter(x=>m==='all'||x.s>0||x.p.id===ME).sort((a,b)=>b.s-a.s);if(meP&&BOARD.length>=100&&!BOARD.some(p=>p.id===ME)&&MYRANK){const mi=out.findIndex(x=>x.p.id===ME);if(mi>=100){const me=out.splice(mi,1)[0];me.rank=MYRANK;out=out.slice(0,100).concat([me])}}return out}
+function rankedOld(m){const me=S.name&&ME?Object.assign({},playerBody(),{id:ME}):null;let ps=PLAYERS.filter(p=>p.id!==ME);if(me)ps.push(me);return ps.map(p=>({p,s:scoreOf(p,m)})).filter(x=>m==='all'||x.s>0||x.p.id===ME).sort((a,b)=>b.s-a.s)}
+function avatar(p,cls='av'){const c=COLORS[(p.c|0)%COLORS.length];const ch=Array.from(String(p.name||'؟').trim())[0]||'؟';return `<span class="${cls}" style="background:${c}">${esc(ch)}</span>`}
+function renderBan(){const PLAYERS=STATS?{length:STATS.total}:[];const b=$('#joinBan');if(!b)return;b.innerHTML=canJoin()&&!S.name?`<div class="ban"><div><b>سجّل اسمك وادخل المنافسة</b><div class="note">${PLAYERS.length?PLAYERS.length+' متعلم ينافسون الآن. ':''}شاهد ترتيبك وتطورك كل أسبوع.</div></div><button class="btn main" id="banGo">سجّل الآن</button></div>`:'';const g=$('#banGo');if(g)g.onclick=()=>{location.hash='league'}}
+let editing=false;
+function renderLeague(){
+  const mc=$('#meCard');if(!mc)return;
+  if(LSTATE==='loading')mc.innerHTML='<p class="note">جاري تحميل المنافسة...</p>';
+  else if(LSTATE==='off')mc.innerHTML='<h3>المنافسة</h3><p class="note">لوحة المتسابقين تعمل عند فتح التطبيق داخل Claude وأنت مسجّل الدخول. تقدمك محفوظ على هذا الجهاز وتستطيع الاستمرار بالتعلم.</p>';
+  else if(LSTATE==='readonly')mc.innerHTML='<h3>شاهد المتسابقين</h3><p class="note">تستطيع رؤية الترتيب، لكن حسابك لا يملك صلاحية الدخول في المنافسة بعد. اطلب من صاحب التطبيق أن يضيفك. تقدمك يبقى محفوظاً على هذا الجهاز.</p>';
+  else if(!S.name||editing){mc.innerHTML=`<h3>${S.name?'غيّر اسمك':'ادخل المنافسة'}</h3><p class="note">اختر اسماً يظهر للمتسابقين الآخرين. لا تكتب معلومات شخصية.</p><input class="inp" id="nmIn" maxlength="20" placeholder="اسمك في المنافسة" value="${esc(S.name)}" style="width:100%"><div class="colors" id="clr">${COLORS.map((c,i)=>`<button style="background:${c}" data-c="${i}" aria-pressed="${(S.color|0)===i}" aria-label="لون ${i+1}"></button>`).join('')}</div><div class="row"><button class="btn main" id="nmGo">${S.name?'احفظ':'ادخل المنافسة'}</button>${S.name?'<button class="btn ghost" id="nmX">إلغاء</button>':''}</div><p class="note" id="nmMsg"></p>${S.pid?'':`<details style="margin-top:12px"><summary>عندي حساب على جهاز آخر</summary><p class="note">انسخ «رمز حسابك» من الجهاز الآخر (من صفحة المتسابقين) والصقه هنا.</p><div class="row"><input class="inp en" id="rcIn" dir="ltr" placeholder="رمز الحساب"><button class="btn" id="rcGo">استرجع</button></div></details>`}`;
+    if($('#rcGo'))$('#rcGo').onclick=async()=>{const code=$('#rcIn').value.trim();const [id,sec]=code.split('.');if(!id||!sec){$('#nmMsg').textContent='الرمز غير صحيح.';return}try{const v=await rpc('restore_player',{p_id:id,p_secret:sec});if(!v){$('#nmMsg').textContent='لم نجد حساباً بهذا الرمز.';return}const pr=v.progress&&typeof v.progress==='object'?v.progress:{};S=hydrate(Object.assign({},pr,{name:v.name,color:v.color,pid:id,psec:sec}));if((pr.xp||0)<v.xp)S.xp=v.xp;save();buildIdx();lastPushed='';loadBoard();renderAll();toast('رجع حسابك! أهلاً '+S.name)}catch(e){$('#nmMsg').textContent='تعذّر الاسترجاع الآن.'}};
+    let col=S.color|0;$('#clr').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=+b.dataset.c;$('#clr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+    if($('#nmX'))$('#nmX').onclick=()=>{editing=false;renderLeague()};
+    const go=()=>{const v=$('#nmIn').value.replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim();if(Array.from(v).length<2){$('#nmMsg').textContent='اكتب اسماً من حرفين على الأقل.';return}const nm=v.slice(0,20);(async()=>{$('#nmGo').disabled=true;try{if(!S.pid){const r=await rpc('register_player',{p_name:nm,p_color:col});const x=Array.isArray(r)?r[0]:r;S.pid=x.id;S.psec=x.secret}S.name=nm;S.color=col;if(!S.joined)S.joined=today();editing=false;save();lastPushed='';await pushPlayer();loadBoard();renderLeague();renderBan();toast('أهلاً '+S.name+'! أنت الآن في المنافسة')}catch(e){$('#nmMsg').textContent='تعذّر التسجيل الآن، تأكد من الإنترنت وجرّب مرة أخرى.';$('#nmGo').disabled=false}})()};
+    $('#nmGo').onclick=go;$('#nmIn').onkeydown=e=>{if(e.key==='Enter')go()}}
+  else{const r=ranked(lMode);const i0=r.findIndex(x=>x.p.id===ME);const i=i0>-1&&r[i0].rank?r[i0].rank-1:i0;const mine=i>-1?r[i].s:0;const ahead=i0>0?r[i0-1]:null;const mw={wk:'هذا الأسبوع',td:'اليوم',all:'كل الأوقات'}[lMode];
+    mc.innerHTML=`<div class="me">${avatar({name:S.name,c:S.color},'av2')}<div style="flex:1"><h3>${esc(S.name)}</h3><span class="note">مشترك منذ ${esc(S.joined||today())}</span></div><button class="tipb" id="nmEd">تعديل</button></div><div class="kpis"><div class="kpi"><b>${i>-1?'#'+(i+1):'—'}</b><small>ترتيبك ${mw}</small></div><div class="kpi"><b>${S.xp}</b><small>كل نقاطك</small></div><div class="kpi"><b>${learned()}</b><small>كلمة</small></div><div class="kpi"><b>${streakNow()}</b><small>أيام متتالية</small></div></div><p class="gap">${i===0&&mine>0?'أنت في الصدارة! حافظ عليها.':ahead?`ينقصك ${ahead.s-mine+1} نقطة لتتجاوز ${esc(ahead.p.name)}.`:'اجمع نقاطاً لتظهر في الترتيب.'}</p>`;
+    $('#nmEd').onclick=()=>{editing=true;renderLeague()};
+    mc.insertAdjacentHTML('beforeend',`<details style="margin-top:12px"><summary>رمز حسابك (لفتح حسابك على جهاز آخر)</summary><p class="note">احتفظ به ولا تعطه لأحد، فمن يملكه يستطيع استعمال حسابك.</p><div class="row"><input class="inp en" id="myCode" dir="ltr" readonly value="${esc(S.pid+'.'+S.psec)}"><button class="btn" id="cpCode">انسخ</button></div></details>`);$('#cpCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#myCode').value);toast('نُسخ الرمز')}catch(e){$('#myCode').select();toast('حدّد الرمز وانسخه')}}}
+  /* history */
+  const days=[...Array(14)].map((_,k)=>today(k-13));const vals=days.map(d=>S.hist[d]||0);const mx=Math.max(10,...vals);const tot=vals.reduce((a,b)=>a+b,0);
+  $('#hist').innerHTML=days.map((d,k)=>`<div class="${vals[k]?'':'z'}" style="height:${vals[k]/mx*100}%" title="${esc(d)}: ${vals[k]}">${vals[k]?`<em>${vals[k]}</em>`:''}<span>${k%2===1||k===13?esc(d.split('-')[2]):''}</span></div>`).join('');
+  $('#histNote').textContent=tot?`${tot} نقطة في أسبوعين، بمعدل ${Math.round(tot/14)} يومياً. ${vals.filter(v=>v).length} يوماً نشطاً من 14.`:'ابدأ درساً وسيظهر تطورك هنا يوماً بيوم.';
+  /* board */
+  const r=ranked(lMode);
+  $('#lCount').textContent=boardErr?'تعذّر الاتصال بلوحة المتسابقين، سنحاول مجدداً.':STATS?`${STATS.total} مشترك في التطبيق، ${STATS.active_24h} منهم تعلموا خلال آخر 24 ساعة، و${STATS.active_7d} هذا الأسبوع.`:'جاري التحميل...';
+  $('#lb').innerHTML=r.length?r.slice(0,100).map((x,k)=>{const p=x.p;const me=p.id===ME;return `<li class="${k<3?'p'+(k+1):''}${me?' mine':''}"><button class="r" data-p="${esc(p.id)}" aria-expanded="${lOpen===p.id}"><span class="n">${x.rank||k+1}</span>${avatar(p)}<span><span class="nm">${esc(p.name)}${me?' (أنت)':''}</span><br><span class="sub">المرحلة ${p.stage|0} · ${p.words|0} كلمة · ${p.streak|0} يوم متتالي</span></span><span class="x">${x.s}</span></button>${lOpen===p.id?`<div class="det"><span>كل النقاط: <b>${p.xp|0}</b></span><span>هذا الأسبوع: <b>${scoreOf(p,'wk')}</b></span><span>الأوسمة: <b>${p.badges|0}</b></span><span>حلقات المسلسل: <b>${p.eps|0}</b></span><span>مشترك منذ: <b>${esc(p.joined||'')}</b></span>${OWNER&&!me?`<button class="del" data-del="${esc(p.id)}">إزالة من اللوحة</button>`:''}</div>`:''}</li>`}).join(''):`<li class="note" style="padding:14px">${lMode==='all'?'لا يوجد متسابقون بعد. كن الأول!':'لم يجمع أحد نقاطاً '+(lMode==='wk'?'هذا الأسبوع':'اليوم')+' بعد. ابدأ الآن وتصدّر!'}</li>`}
+$('#lMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;lMode=b.dataset.m;$('#lMode').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderLeague();loadBoard()};
+$('#lb').onclick=async e=>{const d=e.target.closest('[data-del]');if(d){if(!DB||!OWNER)return;try{await DB.collection('players').doc(d.dataset.del).delete();toast('أُزيل من اللوحة')}catch(err){toast('تعذّرت الإزالة')}return}const b=e.target.closest('[data-p]');if(!b)return;lOpen=lOpen===b.dataset.p?'':b.dataset.p;renderLeague()};
+
+/* ---------- top & routing ---------- */
+function renderTop(){$('#stUsersW').hidden=!(STATS&&STATS.total);$('#stUsers').textContent=STATS?STATS.total:0;$('#stStreak').textContent=streakNow();$('#stXp').textContent=S.xp;$('#stDue').textContent=dueList().length;const n=learned();$('#mWords').textContent=n;$('#mBar').style.width=Math.max(1,n/5000*100)+'%';
+  const tr=$('#trail'),me=$('#me');try{const len=tr.getTotalLength();const p=tr.getPointAtLength(len*Math.min(1,Math.sqrt(n/5000)));me.setAttribute('transform',`translate(${p.x} ${p.y})`)}catch(e){me.setAttribute('transform','translate(30 222)')}}
+const TABS=['path','league','review','games','series','songs','speak','write','goals'];
+function show(t){if(!TABS.includes(t))t='path';TABS.forEach(x=>{$('#t-'+x).hidden=x!==t});$('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ({path:()=>{renderBan();renderPath()},league:renderLeague,review:renderReview,games:renderGames,series:renderSeries,songs:renderSeries,goals:renderGoals})[t]?.()}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.tab)}catch(err){}show(b.dataset.tab)};
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function renderAll(){renderTop();show(location.hash.slice(1)||'path')}
+function start(data){if(data&&typeof data.xp==='number')S=hydrate(data);buildIdx();dayCheck();renderAll()}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start(window.claude&&window.claude.hot&&window.claude.hot.data||{});
+}
+</script>
+</body>
+</html>
