@@ -1,0 +1,18 @@
+{
+  "name": "مغامرة الإنجليزي",
+  "short_name": "مغامرة الإنجليزي",
+  "description": "تعلم الإنجليزية من الصفر باللعب: دروس وألعاب ومسلسل وأغانٍ ومنافسة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF3",
+  "theme_color": "#FF5A36",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
