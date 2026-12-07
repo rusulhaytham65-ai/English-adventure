@@ -141,6 +141,7 @@ textarea.inp{width:100%;min-height:140px;resize:vertical;direction:ltr;text-alig
     <h3>مصنع الكلمات الذكي</h3>
     <p class="note">اختر موضوعاً يهمك، والمعلم الذكي يصنع لك درساً من 15 كلمة جديدة لا تعرفها بعد، فتكمل الطريق حتى 5000 كلمة.</p>
     <div class="needai">
+      <div class="planbar"><span class="note aiLeft"></span><button class="tipb goPrem">اشترك</button></div>
       <div class="chips" id="aiTopics"></div>
       <div class="row"><input class="inp" id="aiTopic" placeholder="أو اكتب موضوعاً: مثلاً الطبخ، كرة القدم، السفر..."><select class="inp" id="aiLvl" style="flex:0 1 160px"><option value="A2">مبتدئ متقدم</option><option value="B1" selected>متوسط</option><option value="B2">فوق المتوسط</option><option value="C1">متقدم</option></select><button class="btn main" id="aiGo">اصنع الدرس</button></div>
       <p class="note" id="aiMsg"></p>
@@ -180,6 +181,14 @@ textarea.inp{width:100%;min-height:140px;resize:vertical;direction:ltr;text-alig
 .lb .x{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lb .det{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
 .lb .av{width:44px;height:44px}
+.planbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bs);border-radius:14px;padding:6px 12px;margin:8px 0}
+.planbar .note{font-size:14px;color:var(--ink)}
+body.prem .goPrem{display:none}
+.perks{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.perks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.perks li b{color:var(--g)}
+.pricebox{background:var(--y);color:#1D1B26;border-radius:20px;padding:16px;text-align:center;margin:12px 0}
+.pricebox b{font-size:clamp(28px,6vw,40px);display:block;line-height:1.1}
 .del{border:0;background:var(--rs);color:var(--r);border-radius:10px;padding:4px 12px;min-height:36px;font-weight:700}
 </style>
 <section id="t-league" hidden>
@@ -277,6 +286,7 @@ body.listening .micb{background:var(--r);animation:pulse 1.2s infinite}
     <div class="card">
       <h3>محادثة مع المعلم الذكي</h3>
       <div class="needai">
+        <div class="planbar"><span class="note aiLeft"></span><button class="tipb goPrem">اشترك</button></div>
         <p class="note">اختر موقفاً وتحدث بالإنجليزية. المعلم يرد بجمل بسيطة، يترجم لك، ويصحح أخطاءك بالعربي.</p>
         <div class="chips" id="scen"></div>
         <div class="chat" id="chat"></div>
@@ -302,7 +312,7 @@ body.listening .micb{background:var(--r);animation:pulse 1.2s infinite}
       <p class="lbl" id="wrAr"></p><p class="en note" id="wrEn"></p>
       <div class="row"><button class="btn ghost" id="wrNew">موضوع آخر</button></div>
       <textarea class="inp" id="wrIn" dir="ltr" placeholder="Start writing here..." style="margin-top:10px"></textarea>
-      <div class="needai"><button class="btn main" id="wrGo">صحّح كتابتي</button><div id="wrOut"></div></div>
+      <div class="needai"><div class="planbar"><span class="note aiLeft"></span><button class="tipb goPrem">اشترك</button></div><button class="btn main" id="wrGo">صحّح كتابتي</button><div id="wrOut"></div></div>
       <div class="noai note"><p>راجع كتابتك بنفسك: هل بدأت كل جملة بحرف كبير؟ هل وضعت نقطة في النهاية؟ هل أضفت s للفعل بعد he وshe؟</p></div>
     </div>
   </div>
@@ -527,7 +537,7 @@ async function loadBoard(){const tok=++boardTok;try{const [rows,st,rk]=await Pro
   BOARD=(rows||[]).map(rowToP);STATS=st&&st[0]||null;MYRANK=rk;boardErr=false}catch(e){boardErr=true}
   renderTop();renderLeague();renderBan()}
 LSTATE='ok';ME=null;OWNER=false;CANW=true;
-setTimeout(()=>{ME=S.pid||null;loadBoard();if(S.pid)pushPlayer()},0);
+setTimeout(()=>{ME=S.pid||null;loadBoard();loadPlan();if(S.pid)pushPlayer()},0);
 setInterval(()=>{if(!document.hidden)loadBoard()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadBoard()});
 S=hydrate(S);
@@ -568,10 +578,29 @@ SM=true;document.body.classList.add('has-ai');
 async function aiCall(kind,payload){if(!S.pid||!S.psec)throw {code:'noreg'};
   let r;try{r=await fetch(SBU+'/functions/v1/ai',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({kind,pid:S.pid,psec:S.psec,level:S.stage},payload))})}catch(e){throw {code:'net'}}
   let d=null;try{d=await r.json()}catch(e){}
-  if(!r.ok||!d||typeof d.text!=='string')throw {code:(d&&d.error)||'error'};
+  if(!r.ok||!d||typeof d.text!=='string'){loadPlan();throw {code:(d&&d.error)||'error'}}if(PLAN)PLAN.used++;renderPlan();
   if(kind==='chat')return {text:d.text};
   const t=d.text,a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw {code:'parse'};return JSON.parse(t.slice(a,b+1))}
-function aiErr(e,fallback){const c=e&&e.code;return c==='noreg'?'سجّل اسمك في صفحة «المتسابقون» أولاً، ثم استعمل المعلم الذكي مجاناً.':c==='limit'?'وصلت حدّ اليوم من المعلم الذكي. عد غداً وتابع!':(c==='global'||c==='off'||c==='nokey'||c==='upstream')?'المعلم الذكي غير متاح الآن، جرّب لاحقاً.':c==='net'?'لا يوجد اتصال بالإنترنت.':fallback}
+let PLAN=null,PINFO=null;
+async function loadPlan(){try{if(S.pid)PLAN=await rpc('my_plan',{p_id:S.pid,p_secret:S.psec});if(!PINFO)PINFO=await rpc('plan_info')}catch(e){}renderPlan()}
+function fmtDay(t){try{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}catch(e){return ''}}
+function renderPlan(){const prem=!!(PLAN&&PLAN.premium);document.body.classList.toggle('prem',prem);
+  const txt=!S.pid?'سجّل اسمك في «المتسابقون» لتحصل على '+((PINFO&&PINFO.free_daily)||5)+' رسائل مجانية يومياً.':!PLAN?'':prem?`مشترك حتى ${fmtDay(PLAN.premium_until)} · بقي لك ${Math.max(0,PLAN.limit-PLAN.used)} من ${PLAN.limit} اليوم`:`بقي لك ${Math.max(0,PLAN.limit-PLAN.used)} من ${PLAN.limit} رسائل مجانية اليوم`;
+  document.querySelectorAll('.aiLeft').forEach(e=>e.textContent=txt)}
+document.addEventListener('click',e=>{if(e.target.closest('.goPrem'))openPremium()});
+function openPremium(){openOv();prog(0);const I=PINFO||{free_daily:5,premium_daily:100,price:'',pay:'',contact:'',contact_url:''};const prem=!!(PLAN&&PLAN.premium);
+  const url=/^https:\/\//.test(I.contact_url||'')?I.contact_url:'';
+  ob.innerHTML=`<h2>المعلم الذكي بلا توقف</h2><p class="note">الدروس والألعاب والمسلسل والأغاني والمنافسة مجانية دائماً. الاشتراك للمعلم الذكي فقط.</p>
+  ${prem?`<div class="pricebox"><b>اشتراكك فعّال</b>حتى ${esc(fmtDay(PLAN.premium_until))}</div>`:''}
+  <ul class="perks"><li><b>✓</b><span>${esc(I.premium_daily)} رسالة يومياً بدل ${esc(I.free_daily)}: محادثة وتصحيح كتابة ودروس كلمات جديدة</span></li><li><b>✓</b><span>محادثات في مواقف حقيقية مع تصحيح أخطائك بالعربي</span></li><li><b>✓</b><span>دروس جديدة حسب اهتمامك حتى تصل إلى 5000 كلمة</span></li></ul>
+  ${I.price?`<div class="pricebox"><b id="prc"></b><span>يُجدَّد يدوياً، بلا اشتراك تلقائي</span></div>`:''}
+  <h3>طريقة الاشتراك</h3><p id="payTxt"></p>${I.contact?`<p>للتواصل: <b id="cTxt"></b> ${url?`<a id="cUrl" target="_blank" rel="noopener">افتح المحادثة</a>`:''}</p>`:''}
+  ${S.pid?`<p class="note">اسمك في التطبيق: <b id="myNm"></b></p><h3>عندك كود تفعيل؟</h3><div class="row"><input class="inp en" id="pcIn" dir="ltr" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters"><button class="btn main" id="pcGo">فعّل</button></div><p id="pcMsg"></p>`:`<p class="note">سجّل اسمك أولاً من صفحة «المتسابقون»، ثم ارجع هنا لتفعيل الكود.</p><button class="btn main" id="toLg">سجّل اسمك</button>`}`;
+  if($('#prc'))$('#prc').textContent=I.price;
+  $('#payTxt').textContent=I.pay||'';if($('#cTxt'))$('#cTxt').textContent=I.contact;if($('#cUrl'))$('#cUrl').href=url;if($('#myNm'))$('#myNm').textContent=S.name;
+  if($('#toLg'))$('#toLg').onclick=()=>{closeOv();location.hash='league'};
+  if($('#pcGo')){const go=async()=>{const c=$('#pcIn').value.trim();if(c.length<4)return;$('#pcGo').disabled=true;try{const r=await rpc('redeem_code',{p_id:S.pid,p_secret:S.psec,p_code:c});if(r&&r.ok){sfx(1);$('#pcMsg').textContent='تم التفعيل! استمتع بالمعلم الذكي.';await loadPlan();setTimeout(openPremium,900)}else{sfx(0);$('#pcMsg').textContent=r&&r.error==='used'?'هذا الكود استُعمل من قبل.':'الكود غير صحيح، تأكد منه وجرّب مرة أخرى.'}}catch(e){$('#pcMsg').textContent='تعذّر الاتصال، جرّب مرة أخرى.'}$('#pcGo').disabled=false};$('#pcGo').onclick=go;$('#pcIn').onkeydown=e=>{if(e.key==='Enter')go()}}}
+function aiErr(e,fallback){const c=e&&e.code;if(c==='limit_free')setTimeout(openPremium,600);return c==='limit_free'?'انتهت رسائلك المجانية لهذا اليوم. اشترك لتكمل الآن، أو عد غداً.':c==='noreg'?'سجّل اسمك في صفحة «المتسابقون» أولاً، ثم استعمل المعلم الذكي مجاناً.':c==='limit'?'وصلت حدّ اليوم من المعلم الذكي. عد غداً وتابع!':(c==='global'||c==='off'||c==='nokey'||c==='upstream')?'المعلم الذكي غير متاح الآن، جرّب لاحقاً.':c==='net'?'لا يوجد اتصال بالإنترنت.':fallback}
 let AC=null;
 function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,784]:[220,175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.12,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.2);o.connect(g).connect(AC.destination);o.start(t+i*.11);o.stop(t+i*.11+.22)})}catch(e){}}
 const norm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
@@ -833,14 +862,15 @@ function renderLeague(){
   else if(LSTATE==='off')mc.innerHTML='<h3>المنافسة</h3><p class="note">لوحة المتسابقين تعمل عند فتح التطبيق داخل Claude وأنت مسجّل الدخول. تقدمك محفوظ على هذا الجهاز وتستطيع الاستمرار بالتعلم.</p>';
   else if(LSTATE==='readonly')mc.innerHTML='<h3>شاهد المتسابقين</h3><p class="note">تستطيع رؤية الترتيب، لكن حسابك لا يملك صلاحية الدخول في المنافسة بعد. اطلب من صاحب التطبيق أن يضيفك. تقدمك يبقى محفوظاً على هذا الجهاز.</p>';
   else if(!S.name||editing){mc.innerHTML=`<h3>${S.name?'غيّر اسمك':'ادخل المنافسة'}</h3><p class="note">اختر اسماً يظهر للمتسابقين الآخرين. لا تكتب معلومات شخصية.</p><input class="inp" id="nmIn" maxlength="20" placeholder="اسمك في المنافسة" value="${esc(S.name)}" style="width:100%"><div class="colors" id="clr">${COLORS.map((c,i)=>`<button style="background:${c}" data-c="${i}" aria-pressed="${(S.color|0)===i}" aria-label="لون ${i+1}"></button>`).join('')}</div><div class="row"><button class="btn main" id="nmGo">${S.name?'احفظ':'ادخل المنافسة'}</button>${S.name?'<button class="btn ghost" id="nmX">إلغاء</button>':''}</div><p class="note" id="nmMsg"></p>${S.pid?'':`<details style="margin-top:12px"><summary>عندي حساب على جهاز آخر</summary><p class="note">انسخ «رمز حسابك» من الجهاز الآخر (من صفحة المتسابقين) والصقه هنا.</p><div class="row"><input class="inp en" id="rcIn" dir="ltr" placeholder="رمز الحساب"><button class="btn" id="rcGo">استرجع</button></div></details>`}`;
-    if($('#rcGo'))$('#rcGo').onclick=async()=>{const code=$('#rcIn').value.trim();const [id,sec]=code.split('.');if(!id||!sec){$('#nmMsg').textContent='الرمز غير صحيح.';return}try{const v=await rpc('restore_player',{p_id:id,p_secret:sec});if(!v){$('#nmMsg').textContent='لم نجد حساباً بهذا الرمز.';return}const pr=v.progress&&typeof v.progress==='object'?v.progress:{};S=hydrate(Object.assign({},pr,{name:v.name,color:v.color,pid:id,psec:sec}));if((pr.xp||0)<v.xp)S.xp=v.xp;save();buildIdx();lastPushed='';loadBoard();renderAll();toast('رجع حسابك! أهلاً '+S.name)}catch(e){$('#nmMsg').textContent='تعذّر الاسترجاع الآن.'}};
+    if($('#rcGo'))$('#rcGo').onclick=async()=>{const code=$('#rcIn').value.trim();const [id,sec]=code.split('.');if(!id||!sec){$('#nmMsg').textContent='الرمز غير صحيح.';return}try{const v=await rpc('restore_player',{p_id:id,p_secret:sec});if(!v){$('#nmMsg').textContent='لم نجد حساباً بهذا الرمز.';return}const pr=v.progress&&typeof v.progress==='object'?v.progress:{};S=hydrate(Object.assign({},pr,{name:v.name,color:v.color,pid:id,psec:sec}));if((pr.xp||0)<v.xp)S.xp=v.xp;save();buildIdx();lastPushed='';loadBoard();loadPlan();renderAll();toast('رجع حسابك! أهلاً '+S.name)}catch(e){$('#nmMsg').textContent='تعذّر الاسترجاع الآن.'}};
     let col=S.color|0;$('#clr').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=+b.dataset.c;$('#clr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
     if($('#nmX'))$('#nmX').onclick=()=>{editing=false;renderLeague()};
-    const go=()=>{const v=$('#nmIn').value.replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim();if(Array.from(v).length<2){$('#nmMsg').textContent='اكتب اسماً من حرفين على الأقل.';return}const nm=v.slice(0,20);(async()=>{$('#nmGo').disabled=true;try{if(!S.pid){const r=await rpc('register_player',{p_name:nm,p_color:col});const x=Array.isArray(r)?r[0]:r;S.pid=x.id;S.psec=x.secret}S.name=nm;S.color=col;if(!S.joined)S.joined=today();editing=false;save();lastPushed='';await pushPlayer();loadBoard();renderLeague();renderBan();toast('أهلاً '+S.name+'! أنت الآن في المنافسة')}catch(e){$('#nmMsg').textContent='تعذّر التسجيل الآن، تأكد من الإنترنت وجرّب مرة أخرى.';$('#nmGo').disabled=false}})()};
+    const go=()=>{const v=$('#nmIn').value.replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim();if(Array.from(v).length<2){$('#nmMsg').textContent='اكتب اسماً من حرفين على الأقل.';return}const nm=v.slice(0,20);(async()=>{$('#nmGo').disabled=true;try{if(!S.pid){const r=await rpc('register_player',{p_name:nm,p_color:col});const x=Array.isArray(r)?r[0]:r;S.pid=x.id;S.psec=x.secret}S.name=nm;S.color=col;if(!S.joined)S.joined=today();editing=false;save();lastPushed='';await pushPlayer();loadBoard();loadPlan();renderLeague();renderBan();toast('أهلاً '+S.name+'! أنت الآن في المنافسة')}catch(e){$('#nmMsg').textContent='تعذّر التسجيل الآن، تأكد من الإنترنت وجرّب مرة أخرى.';$('#nmGo').disabled=false}})()};
     $('#nmGo').onclick=go;$('#nmIn').onkeydown=e=>{if(e.key==='Enter')go()}}
   else{const r=ranked(lMode);const i0=r.findIndex(x=>x.p.id===ME);const i=i0>-1&&r[i0].rank?r[i0].rank-1:i0;const mine=i>-1?r[i].s:0;const ahead=i0>0?r[i0-1]:null;const mw={wk:'هذا الأسبوع',td:'اليوم',all:'كل الأوقات'}[lMode];
     mc.innerHTML=`<div class="me">${avatar({name:S.name,c:S.color},'av2')}<div style="flex:1"><h3>${esc(S.name)}</h3><span class="note">مشترك منذ ${esc(S.joined||today())}</span></div><button class="tipb" id="nmEd">تعديل</button></div><div class="kpis"><div class="kpi"><b>${i>-1?'#'+(i+1):'—'}</b><small>ترتيبك ${mw}</small></div><div class="kpi"><b>${S.xp}</b><small>كل نقاطك</small></div><div class="kpi"><b>${learned()}</b><small>كلمة</small></div><div class="kpi"><b>${streakNow()}</b><small>أيام متتالية</small></div></div><p class="gap">${i===0&&mine>0?'أنت في الصدارة! حافظ عليها.':ahead?`ينقصك ${ahead.s-mine+1} نقطة لتتجاوز ${esc(ahead.p.name)}.`:'اجمع نقاطاً لتظهر في الترتيب.'}</p>`;
     $('#nmEd').onclick=()=>{editing=true;renderLeague()};
+    mc.insertAdjacentHTML('beforeend','<div class="planbar"><span class="note aiLeft"></span><button class="tipb goPrem">اشترك</button></div>');renderPlan();
     mc.insertAdjacentHTML('beforeend',`<details style="margin-top:12px"><summary>رمز حسابك (لفتح حسابك على جهاز آخر)</summary><p class="note">احتفظ به ولا تعطه لأحد، فمن يملكه يستطيع استعمال حسابك.</p><div class="row"><input class="inp en" id="myCode" dir="ltr" readonly value="${esc(S.pid+'.'+S.psec)}"><button class="btn" id="cpCode">انسخ</button></div></details>`);$('#cpCode').onclick=async()=>{try{await navigator.clipboard.writeText($('#myCode').value);toast('نُسخ الرمز')}catch(e){$('#myCode').select();toast('حدّد الرمز وانسخه')}}}
   /* history */
   const days=[...Array(14)].map((_,k)=>today(k-13));const vals=days.map(d=>S.hist[d]||0);const mx=Math.max(10,...vals);const tot=vals.reduce((a,b)=>a+b,0);
